@@ -135,9 +135,7 @@
 % =============================================================================
 % COULEURS
 % =============================================================================
-\definecolor{vorange}{RGB}{160, 50, 50}
-% \colorlet{bg_theoreme}{vorange!40}
-% \colorlet{bg_def_start}{vorange!40}
+\definecolor{vorange}{RGB}{47, 153, 142}
 
 \definecolor{ideayellow}{RGB}{230, 160, 0}
 \definecolor{dangerred}{RGB}{220, 40, 40}
@@ -561,8 +559,8 @@
       shadow={2pt}{-2pt}{0pt}{black!8}
     ]
       \centering
-      {\Large\bfseries Polycopié rédigé par \textbf{L. Dehmas}, \textbf{C. Perry} \textit{et~al.}}\\[0.45em]
-      {\large\itshape D'après les enseignements dispensés par \textbf{Yann Quibel}}\par
+      {\Large\bfseries Polycopié rédigé par \textbf{C. Perry} \textit{et~al.}}\\[0.45em]
+      {\large\itshape D'après les enseignements dispensés par \textbf{Isabelle Colombier}}\par
       \vspace{0.8em}
       {\color{vorange!30}\hrule height 0.6pt}\par
       \vspace{0.8em}
