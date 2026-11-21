@@ -1,0 +1,72 @@
+\documentclass{../commun/prepacours}
+\usepackage{../commun/raccourcis}
+
+\input{../commun/config.tex}
+
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{pdflscape}
+
+\graphicspath{{./images/}}
+\usepackage{makeidx}
+\makeindex 
+
+\makeatletter
+\gdef\@numchapitre{}
+\gdef\@titrechapitre{Cours d'Informatique}
+\makeatother
+
+\newcommand{\docType}{Cours \& TDs}
+
+\begin{document}
+\pagestyle{empty}
+\input{cover.tex}
+\clearpage
+\input{credits.tex}
+\clearpage
+\cleardoublepage
+\input{avant_propos.tex}
+\clearpage
+
+\begin{center}
+  {\Huge \bfseries Table des matières \par}
+  \vspace{1cm}
+\end{center}
+
+\begingroup
+  \hypersetup{linkcolor=black}
+  \makeatletter
+  \@starttoc{toc}
+  \makeatother
+\endgroup
+
+\pagestyle{scrheadings}
+
+\pagevide
+\chapitreintegral{1}{Languages Formels}
+\displaychapitrebanner
+\input{../chapitre1/cours/contenu.tex}
+
+\pagevide
+\chapitreintegral{2}{Languages Réguliers}
+\displaychapitrebanner
+\input{../chapitre2/cours/contenu.tex}
+
+\pagevide
+\chapitreintegral{3}{Unir et Trouver}
+\displaychapitrebanner
+\input{../chapitre3/cours/contenu.tex}
+
+\pagevide
+\chapitreintegral{5}{Parcours de graphes}
+\displaychapitrebanner
+\input{../chapitre5/cours/contenu.tex}
+
+\pagevide
+\chapitreintegral{6}{Automates}
+\displaychapitrebanner
+\input{../chapitre6/cours/contenu.tex}
+
+\pagevide
+\printindex
+
+\end{document}

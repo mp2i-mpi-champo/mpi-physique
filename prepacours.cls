@@ -1,0 +1,742 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{../commun/prepacours}[2026/09/05 Classe LaTeX unifiée Cours/Exos Prépa]
+
+\LoadClass[a4paper,11pt]{article}
+
+% =============================================================================
+% MODE
+% =============================================================================
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=prepa, prefix=prepa@}
+\DeclareBoolOption[false]{td}
+\ProcessKeyvalOptions*
+
+% =============================================================================
+% PACKAGES
+% =============================================================================
+\RequirePackage[french]{babel}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{mathrsfs}
+\RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{geometry}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{tikz}
+\RequirePackage{fontspec}
+\RequirePackage{fontawesome5}
+\RequirePackage{graphicx}
+\RequirePackage{marginnote}
+\RequirePackage{needspace}
+\RequirePackage{atbegshi}
+\RequirePackage[normalem]{ulem}
+\RequirePackage{etoolbox}
+\RequirePackage{pgfplots}
+\RequirePackage{titletoc}
+\RequirePackage{enumitem}
+\RequirePackage{ifthen}
+\RequirePackage{unicode-math}
+
+\setmainfont{fbb}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  BoldFont       = *-Bold,
+  ItalicFont     = *-Italic,
+  BoldItalicFont = *-BoldItalic,
+  Numbers        = {Lining, Proportional}
+]
+
+\setmonofont{JetBrainsMonoNL Nerd Font Mono}[
+    Scale = MatchLowercase,
+    Ligatures = TeX
+]
+
+\setmathfont{Libertinus Math}[Scale=MatchLowercase]
+
+\DeclareFontFamily{U}{skulls}{}
+\DeclareFontShape{U}{skulls}{m}{n}{ <-> skull }{}
+
+\DeclareRobustCommand{\skull}{%
+  \text{\usefont{U}{skulls}{m}{n}\symbol{'101}}%
+}
+
+\setcounter{tocdepth}{2} 
+
+% =============================================================================
+% CONFIGURATION GÉOMÉTRIE
+% =============================================================================
+\geometry{
+  top=3cm,
+  bottom=2cm,
+  left=2cm,
+  right=5cm,
+  marginparwidth=3.5cm,
+  marginparsep=0.5cm,
+  headheight=30pt
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+
+\newcommand{\passerenmodecours}{%
+  \clearpage
+  \newgeometry{
+    top=3cm,
+    bottom=2cm,
+    left=2cm,
+    right=5cm,
+    marginparwidth=3.5cm,
+    marginparsep=0.5cm,
+    headheight=30pt
+  }%
+  \fancyhfoffset[R]{\dimexpr\marginparsep+\marginparwidth\relax}%
+}
+
+\newcommand{\passerenmodeexos}{%
+  \clearpage
+  \newgeometry{
+    top=3cm,
+    bottom=2.5cm,
+    left=2cm,
+    right=2cm,
+    headheight=30pt
+  }%
+  \fancyhfoffset[R]{0pt}%
+}
+
+\ifprepa@td
+  \passerenmodeexos
+\else
+  \passerenmodecours
+\fi
+% =============================================================================
+% COULEURS
+% =============================================================================
+\definecolor{vorange}{RGB}{245, 130, 32}
+\definecolor{bg_theoreme}{RGB}{255, 237, 222}
+\definecolor{bg_def_start}{RGB}{255, 237, 222}
+
+\definecolor{ideayellow}{RGB}{230, 160, 0}
+\definecolor{dangerred}{RGB}{220, 40, 40}
+
+
+\definecolor{exobg}{RGB}{245,247,250}
+\definecolor{exoframe}{RGB}{100,110,120}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codefg}{RGB}{36, 41, 46}
+\definecolor{codeframe}{RGB}{209, 213, 218}
+\definecolor{codekw}{RGB}{215, 58, 73}
+\definecolor{codefn}{RGB}{111, 66, 193}
+\definecolor{codestrg}{RGB}{3, 106, 7}
+\definecolor{codenum}{RGB}{0, 92, 197}
+\definecolor{codetag}{RGB}{227, 98, 9}
+\definecolor{codeid}{RGB}{36, 41, 46}
+\definecolor{codecom}{RGB}{106, 115, 125}
+% =============================================================================
+% COMPTEURS ET CHAPITRES
+% =============================================================================
+\newcounter{chapitre}
+\renewcommand{\thechapitre}{\arabic{chapitre}}
+
+\newcounter{coursenv}[chapitre]
+\renewcommand{\thecoursenv}{\thechapitre.\arabic{coursenv}}
+
+\newcommand{\annee}[1]{\gdef\@annee{#1}}
+\newcommand{\filiere}[1]{\gdef\@filiere{#1}}
+\newcommand{\etablissement}[1]{\gdef\@etablissement{#1}}
+\newcommand{\auteur}[1]{\gdef\@auteur{#1}}
+
+\newcommand{\@numchapitre}{}
+\newcommand{\@titrechapitre}{}
+\newcommand{\@annee}{}
+\newcommand{\@filiere}{}
+\newcommand{\@etablissement}{}
+\newcommand{\@auteur}{}
+
+\newcommand{\setchapitre}[1]{%
+  \setcounter{chapitre}{#1}%
+  \addtocounter{chapitre}{-1}%
+  \refstepcounter{chapitre}%
+  \setcounter{coursenv}{0}%
+}
+
+\newcommand{\chapitre}[2]{%
+  \setchapitre{#1}%
+  \gdef\@numchapitre{#1}%
+  \gdef\@titrechapitre{#2}%
+  \markboth{Chapitre #1 -- #2}{}%
+}
+
+\setlist[itemize,1]{
+  label=\raisebox{0.1ex}{\scalebox{0.65}{$\triangleright$}},
+  leftmargin=*,
+  itemsep=2pt
+}
+\setlist[itemize,2]{
+  label=\raisebox{0.15ex}{\scalebox{0.65}{$\char"25CA\relax$}},
+  leftmargin=*,
+  itemsep=2pt
+}
+\setlist[itemize,3]{
+  label=\raisebox{0.1ex}{\scalebox{0.65}{$\square$}},
+  leftmargin=*,
+  itemsep=2pt
+}
+\setlist[itemize,4]{label=\textbullet}
+
+% =============================================================================
+% THÉORÈMES / PROPS / DEFS / EXEMPLES
+% =============================================================================
+\tcbset{
+	vbase/.style={
+      enhanced,
+      sharp corners,
+      boxrule=0.4pt,
+      colframe=black!85,
+      width=\dimexpr\linewidth-1.8pt\relax,
+      drop shadow={vorange!40, xshift=1.8pt, yshift=-1.8pt},
+      left=8pt,
+      right=8pt,
+      top=6pt,
+      bottom=6pt,
+      unbreakable,
+      fonttitle=\bfseries\upshape\color{vorange},
+      theorem style=plain,
+      separator sign={\textnormal{\upshape~--~}},
+      terminator sign={~:~},
+      description font=\itshape,
+      description color=vorange,
+    },
+    vexstyle/.style={
+    enhanced,
+    breakable,
+    sharp corners,
+    width=\dimexpr\linewidth-1.8pt\relax,
+    boxrule=0.4pt,
+    colframe=black!25,
+    interior style={left color=vorange!3, right color=white},
+    borderline west={1.8pt}{0pt}{vorange},
+    left=9pt,
+    right=9pt,
+    top=10pt,
+    bottom=7pt,
+    fonttitle=\bfseries\color{vorange!90!black},
+    attach boxed title to top left={
+      xshift=10pt,
+      yshift=-\tcboxedtitleheight/2
+    },
+    boxed title style={
+      sharp corners,
+      boxrule=0pt,
+      colframe=white,
+      colback=white,
+      left=4pt,
+      right=4pt,
+      top=0pt,
+      bottom=0pt,
+    }
+  }
+}
+
+\newtcbtheorem[use counter=coursenv, number within=chapitre]{definition}{Définition}{
+  vbase,
+  frame empty,
+  colback=white,
+  no shadow,
+  interior style={left color=bg_def_start, right color=white},
+  fontupper=\normalfont\upshape
+}{definition}
+
+\newtcbtheorem[use counter=coursenv, number within=chapitre]{theoreme}{Théorème}{
+  vbase,
+  colback=bg_theoreme,
+  fontupper=\itshape
+}{theoreme}
+
+\newtcbtheorem[use counter=coursenv, number within=chapitre]{proposition}{Proposition}{
+  vbase,
+  colback=white,
+  fontupper=\itshape
+}{proposition}
+
+\newtcbtheorem[use counter=coursenv, number within=chapitre]{corollaire}{Corollaire}{
+  vbase,
+  colback=white,
+  fontupper=\itshape
+}{corrollaire}
+
+\newenvironment{exemple}[1][]{%
+  \refstepcounter{coursenv}%
+  \begin{tcolorbox}[
+    vexstyle,
+    title={Exemple \thecoursenv\ifblank{#1}{}{\textnormal{~--~(#1)}}}
+  ]%
+}{%
+  \end{tcolorbox}%
+}
+
+\newenvironment{theorement}[2]{\begin{theoreme}{#1}{#2}}{\end{theoreme}}
+\newenvironment{propositionnt}[2]{\begin{proposition}{#1}{#2}}{\end{proposition}}
+\newenvironment{corollairent}[2]{\begin{corollaire}{#1}{#2}}{\end{corollaire}}
+\newenvironment{proprietent}[2]{\begin{propriete}{#1}{#2}}{\end{propriete}}
+\newenvironment{definitionnt}[2]{\begin{definition}{#1}{#2}}{\end{definition}}
+
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+% =============================================================================
+% NOTES DANS LA MARGE
+% =============================================================================
+\newtcolorbox{marginbox}[3][]{%
+  enhanced,
+  nobeforeafter,
+  sharp corners,
+  colback=white,
+  colframe=#2,
+  boxrule=0.6pt,
+  width=\dimexpr\marginparwidth-1.8pt\relax,
+  left=4pt,
+  right=4pt,
+  top=5pt,
+  bottom=5pt,
+  drop shadow={#2!40, xshift=1.8pt, yshift=-1.8pt},
+  title={#3},
+  fonttitle=\small\bfseries\color{#2},
+  attach boxed title to top center={yshift=-\tcboxedtitleheight/2},
+  boxed title style={
+    colback=white,
+    colframe=white,
+    boxrule=0pt,
+    left=3pt,
+    right=3pt,
+    top=0pt,
+    bottom=0pt,
+    sharp corners
+  },
+  overlay={%
+    \fill[#2] 
+      ([yshift=-15pt]frame.north west) -- 
+      ([xshift=-4pt, yshift=-18.5pt]frame.north west) -- 
+      ([yshift=-22pt]frame.north west) -- cycle;
+  },
+  #1
+}
+
+\newcommand{\idee}[2][0pt]{%
+  \marginnote{%
+    \vspace{#1}%
+    \begin{marginbox}{ideayellow}{\faLightbulb~ Idée}
+      \footnotesize\raggedright #2
+    \end{marginbox}%
+  }%
+}
+
+\newcommand{\notedanger}[2][0pt]{%
+  \marginnote{%
+    \vspace{#1}%
+    \begin{marginbox}{dangerred}{\skull~ Danger !}
+      \footnotesize\raggedright #2
+    \end{marginbox}%
+  }%
+}
+
+\newcommand{\marginenote}[3][0pt]{%
+  \marginnote{%
+    \vspace{#1}%
+    \begin{marginbox}{vorange}{#2}
+      \footnotesize\raggedright #3
+    \end{marginbox}%
+  }%
+}
+
+% =============================================================================
+% ENVIRONNEMENTS CODE
+% =============================================================================
+\lstdefinestyle{prepacodestyle}{
+  basicstyle=\small\ttfamily\color{codefg},
+  numbers=left,
+  numberstyle=\footnotesize\ttfamily\color{codenum},
+  stepnumber=1,
+  numbersep=10pt,
+  xleftmargin=16pt,
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=2,
+  columns=flexible,
+  keepspaces=true
+}
+
+% --- OCaml Definition ---
+\lstdefinelanguage{ocaml}{
+  keywords={%
+    and,as,assert,asr,begin,class,constraint,do,done,downto,else,end,exception,%
+    external,false,for,fun,function,functor,if,in,include,inherit,initializer,%
+    land,lazy,let,lor,lsl,lsr,lxor,match,method,mod,module,mutable,new,nonrec,%
+    object,of,open,or,private,rec,sig,struct,then,to,true,try,type,val,virtual,%
+    when,while,with%
+  },
+  morekeywords=[2]{
+    int,float,bool,char,string,unit,list,array,ref,option,format,int32,int64,nativeint,%
+    List,Array,String,Char,Bytes,Queue,Stack,Hashtbl,Set,Map,Sys,Printf,Format,Scanf,Seq,%
+    Result,Either,Buffer,Random,Digest,In_channel,Out_channel%
+  },
+  morekeywords=[3]{
+    Some,None,Ok,Error,stdout,stdin,stderr,print_int,print_float,print_string,print_newline,%
+    print_endline,prerr_endline,prerr_string,prerr_int,prerr_newline,raise,failwith,invalid_arg,%
+    fst,snd,not,ref,incr,decr,max,min,compare,ignore%
+  },
+  sensitive=true,
+  comment=[s]{(*}{*)},
+  string=[b]",
+  stringstyle=\color{codestrg}\ttfamily,
+  commentstyle=\color{codecom}\itshape\ttfamily,
+  keywordstyle=\bfseries\color{codekw}\ttfamily,
+  keywordstyle=[2]\bfseries\color{codeid}\ttfamily,
+  keywordstyle=[3]\color{codefn}\ttfamily
+}
+
+% --- C Definition ---
+\lstdefinelanguage{clang}{
+  keywords={%
+    auto,break,case,const,continue,default,do,else,enum,extern,for,%
+    goto,if,inline,register,restrict,return,sizeof,static,struct,%
+    switch,typedef,volatile,while,_Alignas,_Alignof,_Atomic,_Bool,%
+    _Complex,_Generic,_Imaginary,_Noreturn,_Static_assert,_Thread_local%
+  },
+  morekeywords=[2]{
+    void,char,short,int,long,float,double,signed,unsigned,%
+    bool,true,false,NULL,%
+    int8_t,int16_t,int32_t,int64_t,uint8_t,uint16_t,uint32_t,uint64_t,%
+    int_least8_t,int_least16_t,int_least32_t,int_least64_t,%
+    uint_least8_t,uint_least16_t,uint_least32_t,uint_least64_t,%
+    int_fast8_t,int_fast16_t,int_fast32_t,int_fast64_t,%
+    uint_fast8_t,uint_fast16_t,uint_fast32_t,uint_fast64_t,%
+    size_t,ssize_t,ptrdiff_t,uintptr_t,intptr_t,intmax_t,uintmax_t,%
+    FILE,va_list,clock_t,time_t%
+  },
+  morekeywords=[3]{
+    malloc,calloc,realloc,free,%
+    printf,scanf,fprintf,fscanf,sprintf,snprintf,sscanf,vprintf,vfprintf,vsprintf,vsnprintf,%
+    fopen,fclose,fread,fwrite,fgets,fputs,feof,ferror,fflush,fseek,ftell,rewind,%
+    strlen,strcmp,strncmp,strcpy,strncpy,strcat,strncat,strchr,strrchr,strstr,strtok,%
+    memcpy,memmove,memset,memcmp,memchr,%
+    exit,abort,atexit,qsort,bsearch,assert%
+  },
+  moredelim=[il][\color{codekw}\bfseries\ttfamily]{\#include},
+  moredelim=[il][\color{codekw}\bfseries\ttfamily]{\#define},
+  moredelim=[il][\color{codekw}\bfseries\ttfamily]{\#ifdef},
+  moredelim=[il][\color{codekw}\bfseries\ttfamily]{\#ifndef},
+  moredelim=[il][\color{codekw}\bfseries\ttfamily]{\#endif},
+  moredelim=[il][\color{codekw}\bfseries\ttfamily]{\#if},
+  moredelim=[il][\color{codekw}\bfseries\ttfamily]{\#else},
+  moredelim=[il][\color{codekw}\bfseries\ttfamily]{\#elif},
+  moredelim=[il][\color{codekw}\bfseries\ttfamily]{\#undef},
+  sensitive=true,
+  morecomment=[s]{/*}{*/},
+  morecomment=[l]{//},
+  string=[b]",
+  morestring=[b]',
+  stringstyle=\color{codestrg}\ttfamily,
+  commentstyle=\color{codecom}\itshape\ttfamily,
+  keywordstyle=\bfseries\color{codekw}\ttfamily,
+  keywordstyle=[2]\bfseries\color{codeid}\ttfamily,
+  keywordstyle=[3]\color{codefn}\ttfamily
+}
+
+% --- TColorBox Styling ---
+\tcbset{
+  compactcodebox/.style={
+    enhanced,
+    breakable,
+    sharp corners,
+    boxrule=0.6pt,
+    colframe=codeframe,
+    colback=codebg,
+    left=6pt,
+    right=8pt,
+    top=8pt,
+    bottom=7pt,
+    before={\par\vspace{0.4\topsep}\noindent},
+    after={\par\vspace{0.4\topsep}}
+  }
+}
+
+\NewTCBListing{codeocaml}{ O{} }{
+  compactcodebox,
+  listing only,
+  listing engine=listings,
+  overlay={%
+    \node[anchor=north east, font=\scriptsize\bfseries\ttfamily\color{codetag}, inner sep=5pt]
+      at (frame.north east) {\ifstrempty{#1}{OCaml}{#1}};
+  },
+  listing options={
+    language=ocaml,
+    style=prepacodestyle
+  }
+}
+
+\NewTCBListing{codec}{ O{} }{
+  compactcodebox,
+  listing only,
+  listing engine=listings,
+  overlay={%
+    \node[anchor=north east, font=\scriptsize\bfseries\ttfamily\color{codetag}, inner sep=5pt]
+      at (frame.north east) {\ifstrempty{#1}{C}{#1}};
+  },
+  listing options={
+    language=clang,
+    style=prepacodestyle
+  }
+}
+% =============================================================================
+% ENVIRONNEMENTS EXERCICES & CORRIGÉS
+% =============================================================================
+\newcounter{numexo}[chapitre]
+\renewcommand{\thenumexo}{\thechapitre.\arabic{numexo}}
+
+\tcbset{
+  vexobase/.style={
+    enhanced,
+    breakable,
+    colback=white,
+    colframe=vorange,
+    arc=0pt,
+    outer arc=0pt,
+    boxrule=0pt,
+    leftrule=2pt,
+    left=10pt,
+    right=4pt,
+    top=4pt,
+    bottom=6pt,
+    before skip=14pt,
+    after skip=16pt,
+    fonttitle=\bfseries\upshape\color{vorange!95!black},
+    colbacktitle=white,
+    titlerule=0.5pt,
+    titlerule style={color=vorange!40},
+    toptitle=2pt,
+    bottomtitle=4pt,
+  }
+}
+
+\newtcolorbox{exercicebox}[2][]{%
+  vexobase,
+  title={Exercice #2\ifstrempty{#1}{}{ \textnormal{(#1)}}%
+    \hfill%
+    \hyperlink{sol.#2}{\small\color{vorange!90!black}\faArrowRight~Voir corrigé}%
+  }
+}
+
+\newenvironment{exercice}[1][]{%
+  \refstepcounter{numexo}%
+  \phantomsection%
+  \hypertarget{exo.\thenumexo}{}%
+  \setlist[enumerate]{font=\bfseries, leftmargin=1.5em}%
+  \begin{exercicebox}[#1]{\thenumexo}%
+}{%
+  \end{exercicebox}%
+}
+
+\newtcolorbox{correctionbox}[1]{%
+  enhanced,
+  breakable,
+  colback=white,
+  arc=0pt,
+  outer arc=0pt,
+  boxrule=0pt,
+  left=0pt,
+  right=0pt,
+  top=6pt,
+  bottom=6pt,
+  before skip=16pt,
+  after skip=18pt,
+  toprule=0.8pt,
+  colframe=vorange!85!black,
+  fonttitle=\bfseries\upshape\color{vorange!90!black},
+  colbacktitle=white,
+  toptitle=5pt,
+  bottomtitle=6pt,
+  titlerule=0pt,
+  title={Corrigé de l'exercice \thechapitre.#1%
+    \hfill%
+    \hyperlink{exo.\thechapitre.#1}{\small\color{vorange!90!black}\faArrowUp~Retour à l'énoncé}%
+  }
+}
+
+\newenvironment{correction}[1]{%
+  \phantomsection%
+  \hypertarget{sol.\thechapitre.#1}{}%
+  \setlist[enumerate]{font=\bfseries, leftmargin=1.5em}%
+  \begin{correctionbox}{#1}%
+}{%
+  \end{correctionbox}%
+}
+
+% =============================================================================
+% EN-TÊTES ET PIEDS DE PAGE
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\thepage}
+\fancyhead[R]{%
+  \ifprepa@td%
+    TD~\@numchapitre~-- \@titrechapitre%
+  \else%
+    Chapitre~\@numchapitre~-- \@titrechapitre%
+  \fi%
+}
+
+\ifprepa@td
+  \fancyhfoffset[R]{0pt}
+\else
+  \fancyhfoffset[R]{3cm}
+\fi
+
+\fancyfoot[L]{\@filiere}
+\fancyfoot[C]{\@etablissement~\@annee}
+\fancyfoot[R]{\@auteur}
+
+\fancypagestyle{premierepagechapitre}{%
+  \fancyhf{}
+  \setlength{\headheight}{70pt}
+  \ifprepa@td%
+    \fancyhfoffset[R]{0pt}
+    \fancyhead[L]{\parbox[b]{\dimexpr\textwidth-3.5cm\relax}{\raggedright\fontsize{24}{28}\selectfont\bfseries TD~:~\@titrechapitre}}
+  \else%
+    \fancyhfoffset[R]{\dimexpr\marginparsep+\marginparwidth\relax}
+    \fancyhead[L]{\parbox[b]{\dimexpr\textwidth+\marginparsep+\marginparwidth-3.5cm\relax}{\raggedright\fontsize{24}{28}\selectfont\bfseries\@titrechapitre}}
+  \fi%
+  \fancyhead[R]{\parbox[b]{3cm}{\raggedleft\fontsize{50}{40}\selectfont\bfseries\color{vorange}\@numchapitre}}
+  \renewcommand{\headrulewidth}{0.8pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\newcommand{\pagedegarde}{
+  \newgeometry{top=3cm, bottom=3cm, left=3cm, right=3cm}
+  \thispagestyle{empty}
+  \begin{center}
+    {\Huge \bfseries Chapitre~\@numchapitre{} -- \@titrechapitre \par}
+  \end{center}
+    \vspace{1cm}
+    \tableofcontents
+    \vfill
+  \begin{center}
+    {\Large Année \@annee \par}
+    {\normalsize Version du \today \par}
+  \end{center}
+  \newpage
+  \passerenmodecours
+  \thispagestyle{premierepagechapitre}
+}
+
+\newcommand{\restaurergeometrie}{%
+  \clearpage
+  \ifprepa@td
+    \passerenmodeexos
+  \else
+    \passerenmodecours
+  \fi
+  \pagestyle{fancy}%
+}
+
+% =============================================================================
+% COMMANDES MATHS & TITRES
+% =============================================================================
+\renewcommand{\tagform@}[1]{#1}
+\renewcommand{\theequation}{}
+
+
+\@addtoreset{section}{chapitre}
+\@addtoreset{subsection}{section} 
+\@addtoreset{subsubsection}{subsection}
+
+\renewcommand{\thesection}{\thechapitre.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+\setcounter{secnumdepth}{3}
+
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{4.5em}{3em}}
+
+% Formatage personnalisé pour les chapitres dans la table des matières
+\newcommand{\l@chapitre}[2]{%
+  \vspace{0.5em}%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \setlength\@tempdima{6em}% Largeur pour "Chapitre XX"
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries\large
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      {\textcolor{vorange}{#1}}\nobreak\
+      \leaders\hbox{$\m@th\mkern \@dotsep mu\hbox{.}\mkern \@dotsep mu$}\hfill
+      \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi
+  \vspace{0.2em}%
+}
+
+% Configuration hyperref pour le niveau chapitre
+\providecommand{\toclevel@chapitre}{0}
+\providecommand{\toclevel@section}{1}
+\providecommand{\toclevel@subsection}{2}
+
+\titleformat{\section}
+  {\normalfont\LARGE\bfseries\color{vorange}}
+  {\thesection}{1em}{}
+  [\vspace{0.5em}]
+
+\titlespacing*{\section}{-1.5em}{2ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\Large\bfseries}
+  {\color{vorange}\thesubsection}{1em}{}
+  [\vspace{0.3em}]
+
+\titlespacing*{\subsection}{-3em}{2ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titleformat{\subsubsection}
+  {\normalfont\large\bfseries}
+  {\color{vorange}\thesubsubsection}{1em}{}
+  [\vspace{0.3em}]
+
+\titlespacing*{\subsubsection}{-2em}{2ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+\titlespacing*{\paragraph}{1.5em}{2ex plus 1ex minus .2ex}{1ex plus .2ex}
+
+% Commande pour démarrer un chapitre dans le document intégral
+% (sans page de garde ni table des matières propre au chapitre)
+\newcommand{\chapitreintegral}[2]{%
+  \clearpage
+  \setchapitre{#1}%
+  \gdef\@numchapitre{#1}%
+  \gdef\@titrechapitre{#2}%
+  \markboth{Chapitre #1 -- #2}{}%
+  \addcontentsline{toc}{chapitre}{\protect\numberline{Chapitre #1}#2}%
+  % Page de sommaire local en pleine largeur
+  \newgeometry{top=3cm, bottom=3cm, left=3cm, right=3cm}%
+  \thispagestyle{empty}%
+  \startcontents[chapters]%
+  \vspace*{1.5cm}%
+  \begin{center}%
+    {\Huge\bfseries\color{vorange!90!black} Chapitre {#1} : #2\par}%
+    \vspace{1cm}%
+    {\Large\bfseries\color{black!80} Table des matières\par}%
+    \vspace{0.8cm}%
+    \begin{minipage}{0.85\textwidth}%
+      \printcontents[chapters]{}{1}{\setcounter{tocdepth}{2}}%
+    \end{minipage}%
+  \end{center}%
+  \vfill%
+  \clearpage
+  \passerenmodecours
+  \thispagestyle{premierepagechapitre}%
+}
+
+\endinput

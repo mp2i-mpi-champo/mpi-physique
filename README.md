@@ -1,1 +1,1 @@
-# mpi-physique
+# mpi-info
