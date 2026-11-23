@@ -1,0 +1,48 @@
+\begin{definition}{Plasma}{}
+	Un Plasma est un gaz ionisé.
+\end{definition}
+
+\begin{remarque}
+	Un gaz étant neutre globalement, il y a des ions chargés positivement et négativement dans les plasma.
+\end{remarque}
+
+\begin{exemple}
+	Du plasma est présent dans la \emph{ionosphère}, une zone de l'atmosphère comprise entre $700$ et $800$ \unit{\kilo\meter} d'altitude.
+\end{exemple}
+
+On note $n$ le nombre d'électrons par unité de volume.
+\begin{itemize}
+	\item $\rho_- = densite ~ volumique ~ de ~ charges ~ negatives = - e n$ 
+	\item $\rho_+ = densite ~ volumique ~ de ~ charges ~ positives = e n$ 
+\end{itemize}
+
+On pose $\rho = \rho_- + \rho_+ = 0$, le milieu est neutre.
+
+On note de plus :
+\begin{itemize}
+	\item $\vec{v}_-$ la vitesse d'ensemble des cations
+	\item $\vec{v}_+$ la vitesse d'ensemble des électrons	
+\end{itemize}
+
+
+Donc $\vec{j} = \rho_- \times \vec{v}_- + \rho_+ \times \vec{v}_+v \neq 0$.
+
+\section{Équation de propagation}
+
+\subsection{Équations de Maxwell}
+
+\begin{figure}[htpb]
+\centering
+\begin{tabular}{cc}
+	\toprule
+	$\divergence{\vec E} = \frac{\rho}{\varepsilon_0} = 0$ &
+	$\divergence{\vec B} = 0$ \\
+	$\rot{\vec E} = - \diff{\vec B}{t}$ &
+	$\rot{\vec B} = \mu_0 \left( \vec j + \varepsilon_0 \diff{\vec E}{t}\right)$ \\
+	\bottomrule
+\end{tabular}
+\end{figure}
+
+car $\rho = 0$.
+
+Passons à l'équation de propagation :

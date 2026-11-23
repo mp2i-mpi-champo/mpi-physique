@@ -16,6 +16,10 @@
 % =============================================================================
 \RequirePackage[french]{babel}
 \RequirePackage{amsmath,amsthm}
+\RequirePackage{siunitx}
+\RequirePackage{physics2}
+\RequirePackage{diffcoeff}
+\RequirePackage[version=4]{mhchem}
 \RequirePackage{xcolor}
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{geometry}
@@ -23,7 +27,8 @@
 \RequirePackage{titlesec}
 \RequirePackage{tikz}
 \RequirePackage{tkz-tab}
-\usetikzlibrary{patterns.meta}
+\RequirePackage{tikz-3dplot}
+\RequirePackage[european, straightvoltages]{circuitikz}
 \RequirePackage{fontspec}
 \RequirePackage{unicode-math}
 \RequirePackage{booktabs}
@@ -39,6 +44,10 @@
 \RequirePackage{enumitem}
 \RequirePackage{luacode}
 \RequirePackage[hidelinks]{hyperref}
+
+\usephysicsmodule{ab, ab.braket, diagmat, doubleprod}
+\usetikzlibrary{calc, angles, quotes, arrows.meta, optics}
+\usetikzlibrary{patterns.meta}
 
 \setmainfont{fbb}[
   Extension      = .otf,
@@ -72,7 +81,7 @@
   \text{\usefont{U}{skulls}{m}{n}\symbol{'101}}%
 }
 
-\setcounter{tocdepth}{2} 
+\setcounter{tocdepth}{2}
 
 % =============================================================================
 % CONFIGURATION GÉOMÉTRIE
@@ -270,7 +279,7 @@
   frame empty,
   colback=white,
   no shadow,
-  interior style={left color=vorange!60, right color=vorange!10},
+  interior style={left color=vorange!50, right color=vorange!10},
   fontupper=\normalfont\upshape
 }{definition}
 
@@ -301,12 +310,6 @@
 }{%
   \end{tcolorbox}%
 }
-
-\newenvironment{theorement}[2]{\begin{theoreme}{#1}{#2}}{\end{theoreme}}
-\newenvironment{propositionnt}[2]{\begin{proposition}{#1}{#2}}{\end{proposition}}
-\newenvironment{corollairent}[2]{\begin{corollaire}{#1}{#2}}{\end{corollaire}}
-\newenvironment{proprietent}[2]{\begin{propriete}{#1}{#2}}{\end{propriete}}
-\newenvironment{definitionnt}[2]{\begin{definition}{#1}{#2}}{\end{definition}}
 
 \theoremstyle{remark}
 \newtheorem*{remarque}{Remarque}
