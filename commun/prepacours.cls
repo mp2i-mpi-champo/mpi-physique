@@ -307,6 +307,12 @@
   fontupper=\itshape
 }{proposition}
 
+\newtcbtheorem[use counter=coursenv, number within=chapitre]{formule}{Formule}{
+  vbase,
+  colback=white,
+  fontupper=\itshape
+}{formule}
+
 \newtcbtheorem[use counter=coursenv, number within=chapitre]{corollaire}{Corollaire}{
   vbase,
   colback=white,

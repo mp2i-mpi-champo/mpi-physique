@@ -19,9 +19,9 @@ On passe en complexes pour appliquer les OPPM :
 \[m \left(i\omega + \frac 1 {\tau}  \vec{\underline{v}}\right) = - e \vec{\underline{E}}\]
 
 Donc $\vec{\underline{v}} = \frac {-e \vec{\underline{E}}}{m(i\omega + \frac 1 {\tau})}$.
-Supposons que $\omega >> \frac 1 {\tau}$, on retombe sur une expression type plasma avec $n \sim 10^{29}$.
+Supposons que $\omega \gg \frac 1 {\tau}$, on retombe sur une expression type plasma avec $n \sim 10^{29}$.
 
-Si $\omega << \frac 1 {\tau}$ on a $\vec{\underline{v}} = \frac {-e\tau}{m} \vec{\underline{E}}$ (cas étudié ici).
+Si $\omega \ll \frac 1 {\tau}$ on a $\vec{\underline{v}} = \frac {-e\tau}{m} \vec{\underline{E}}$ (cas étudié ici).
 
 \begin{remarque}
 	Si on a $\underline{k} = k' - ik''$, quand on injecte dans la forme exponentielle on a :
@@ -31,7 +31,7 @@ Si $\omega << \frac 1 {\tau}$ on a $\vec{\underline{v}} = \frac {-e\tau}{m} \vec
 On a $\vec j = - ne \vec v$ avec $n$ le nombre d'électrons de conduction par unité de volume.
 
 $\Rightarrow$ $\vec j = \underbrace{\frac {n e^2 \tau} {m}}_{\gamma} \vec E$. 
-On voit que la loi d'Ohm locale $\vec j  = \gamma \vec E$ est valable dans le référentiel du conducteur et pour $\omega << \qty{e14}{\radian\per\second}$.
+On voit que la loi d'Ohm locale $\vec j  = \gamma \vec E$ est valable dans le référentiel du conducteur et pour $\omega \ll \qty{e14}{\radian\per\second}$.
 
 Ordre de grandeur de $\gamma = \frac {ne^2 \tau} m$ : $\frac{10^{29} 10^{-38} 10^{-14}}{10^{-30}} = \qty{e7}{\siemens\per\meter}$, et $\gamma_{cu} = \qty{6e7}{\siemens\per\meter}$. \\
 
@@ -64,7 +64,7 @@ On écrit les équations de Maxwell :
 \end{figure}
 
 Comparons $\gamma \vec E$ et $\varepsilon_0 \diffp{\vec E}{t}$ :
-\[ \frac{\|\gamma \vec E\|}{\|\varepsilon_0 \diffp{\vec E}{t}\|} \sim \frac{\gamma E}{\varepsilon_0 \omega E} = \frac{\gamma}{\varepsilon_0 \omega} \sim \frac{10^18}{\omega} >> 1\]
+\[ \frac{\|\gamma \vec E\|}{\|\varepsilon_0 \diffp{\vec E}{t}\|} \sim \frac{\gamma E}{\varepsilon_0 \omega E} = \frac{\gamma}{\varepsilon_0 \omega} \sim \frac{10^18}{\omega} \gg 1\]
 
 Équation différentielle vérifiée par $\vec j$ :
 \begin{align*}
@@ -84,7 +84,17 @@ On injecte dans l'équation et on a :
 
 Donc : $\uline{k}^2 = \underbrace{- i}_ {e^{-i \frac{\pi}2}} \omega \gamma \mu_0$.
 
+\marginenote{Remarque}{Retenir ces résultats peut être utile pour l'oral des concours.}
+
 Donc $\uline{k} = \pm \frac{1 -i}{\sqrt 2} \sqrt{\omega \gamma \mu_0}$ $\Rightarrow$ $\uline{k} \pm \frac{1-i}{\delta}$ avec $\delta = \sqrt{\frac 2 {\gamma \mu_0 \omega}}$.
 Dans le contexte étudié, on veut que la partie réelle de $\uline{k}$ soit positive donc on prend $\uline{k} = \frac{1-i}{\delta}$.
 Donc :
-\[\underline{\vec j} = \underline{\vec j_0} e^{i(\omega t - \frac{1 - i}{\delta} z)} = \underline{\vec j_0} \underbrace{e^{-\frac z {\delta}}}_{\text{atténuation sur longueur} ~ \delta} \underbrace{e^{i(wt - \frac{z}{\delta})}}_{\text{propagation et} ~ v_{\phi} = \omega \delta} \]
+\begin{formule}{}{}	
+\begin{equation*}
+  \underline{\vec{j}} 
+  = \underline{\vec{j}}_0 \, \mathrm{e}^{i \left(\omega t - \frac{1-i}{\delta}z\right)} 
+  = \underline{\vec{j}}_0 
+    \overbrace{\mathrm{e}^{-\frac{z}{\delta}}}^{\text{atténuation sur } \delta} 
+    \underbrace{\mathrm{e}^{i \left(\omega t - \frac{z}{\delta}\right)}}_{\text{propagation } (v_\varphi = \omega \delta)}
+\end{equation*}
+\end{formule}

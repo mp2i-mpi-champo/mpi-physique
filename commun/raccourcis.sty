@@ -1,10 +1,7 @@
 % Package de raccourcis personnalisés
-% Auteur: Lucas Dehmas
-% Date: 2025
-
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{../commun/raccourcis}[2025/01/01 Raccourcis personnalisés]
+\ProvidesPackage{../commun/raccourcis}[2026/11/24 Raccourcis personnalisés]
 
 % Raccourcis mathématiques couramment utilisés
 \newcommand{\R}{\mathbb{R}}
@@ -26,26 +23,11 @@
 \newcommand{\paren}[1]{\left(#1\right)}
 \newcommand{\bracket}[1]{\left[#1\right]}
 
-% Raccourcis pour les fonctions
-\newcommand{\card}{\operatorname{card}}
-\newcommand{\pgcd}{\operatorname{pgcd}}
-\newcommand{\ppcm}{\operatorname{ppcm}}
 
 % Raccourcis pour les limites et sommes
 \newcommand{\tend}[2]{\xrightarrow[#1 \to #2]{}}
 \newcommand{\tpinf}[1]{\xrightarrow[#1 \to +\infty]{}}
 \newcommand{\tminf}[1]{\xrightarrow[#1 \to -\infty]{}}
-
-% Raccourcis pour les probabilités
-\newcommand{\proba}[1]{\mathbb{P}\left(#1\right)}
-\newcommand{\esp}[1]{\mathbb{E}\left[#1\right]}
-\newcommand{\var}[1]{\text{Var}\left(#1\right)}
-
-% Raccourcis pour les dérivées
-\newcommand{\dd}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
-\newcommand{\ddd}[3]{\frac{\mathrm{d}^{#3}#1}{\mathrm{d}#2^{#3}}}
-\newcommand{\pp}[2]{\frac{\partial #1}{\partial #2}}
-\newcommand{\ppn}[3]{\frac{\partial^{#1} #2}{\partial #3^{#1}}}
 
 % Raccourcis pour les intervalles
 \newcommand{\inter}[2]{\left[#1, #2\right]}
@@ -65,9 +47,6 @@
 \newcommand{\limit}[2]{
   \underset{#1 \to #2}{\longrightarrow}
 }
-
-\newcommand{\limitnorme}[3]{\xrightarrow[#2 \to #3]{#1}}
-
 
 \newcommand{\re}{
   \operatorname{Re} \,
@@ -95,56 +74,18 @@
   \lvspace \qquad \uline{#1 : }
 }
 
-% Raccourcis pour des opérateurs divers et variés 
-\newcommand{\Fr}{
-  \operatorname{Fr} \,
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\divergence}{div}
+
+\DeclareMathOperator{\rotop}{rot}
+
+\newcommand{\rot}{\vec{\rotop} \,}
+
+\newcommand{\Det}{
+  \operatorname{Det} \,
 }
 
-\newcommand{\id}{\operatorname{id}}
-
-\newcommand{\zz}[1]{
-  \mathbb{Z}/#1\mathbb{Z}
-}
-
-\newcommand{\Vect}{
-  \operatorname{Vect} \,
-}
-
-\newcommand{\Ker}{
-  \operatorname{Ker} \,
-}
-
-\newcommand{\Card}{
-  \operatorname{Card} \,
-}
-
-\newcommand{\rg}{
-  \operatorname{rg} \,
-}
-
-\newcommand{\Id}{
-  \operatorname{Id}
-}
-
-\newcommand{\Sp}{
-  \operatorname{Sp} \,
-}
-
-\newcommand{\Mat}{
-  \operatorname{Mat} \,
-}
-
-\newcommand{\tr}{
-  \operatorname{tr} \,
-}
-
-\newcommand{\cov}{
-  \operatorname{Cov} \,
-}
-
-\newcommand{\Diag}{
-  \operatorname{Diag} \,
-}
+\newcommand{\moy}[1]{\left\langle #1 \right\rangle}
 
 \newcommand{\ds}{
   \displaystyle 
@@ -160,16 +101,6 @@
 }
 
 \newcommand{\warningsign}{\tikz[baseline=-.75ex] \node[shape=regular polygon, regular polygon sides=3, inner sep=0pt, draw, thick] {\textbf{!}};}
-
-\newcommand{\Det}{
-  \operatorname{Det} \,
-}
-
-\DeclareMathOperator{\grad}{grad}
-\DeclareMathOperator{\divergence}{div}
-
-\DeclareMathOperator{\rotop}{rot}
-\newcommand{\rot}{\vec{\rotop} \,}
 
 % Fin du package
 \endinput
