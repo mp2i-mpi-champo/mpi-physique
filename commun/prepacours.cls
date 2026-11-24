@@ -47,7 +47,7 @@
 
 \usephysicsmodule{ab, ab.braket, diagmat, doubleprod}
 \usetikzlibrary{calc, angles, quotes, arrows.meta, optics}
-\usetikzlibrary{patterns.meta}
+\usetikzlibrary{patterns.meta, shapes.misc}
 
 \setmainfont{fbb}[
   Extension      = .otf,
@@ -161,6 +161,18 @@
 \definecolor{codetag}{RGB}{227, 98, 9}
 \definecolor{codeid}{RGB}{36, 41, 46}
 \definecolor{codecom}{RGB}{106, 115, 125}
+% =============================================================================
+% CONFIGURATION TIKZ
+% =============================================================================
+\tikzset{
+  cross/.style={
+    cross out,
+    draw,
+    minimum size=4pt,
+    inner sep=0pt,
+    outer sep=0pt
+  }
+}
 % =============================================================================
 % SOULIGNAGE
 % =============================================================================
