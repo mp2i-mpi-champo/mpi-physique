@@ -45,6 +45,7 @@ integrale_mpi.pdf
 *.pyg
 *.thm
 *.ptc
+*.slnc
 
 # latexmk/minted directories
 _minted*
