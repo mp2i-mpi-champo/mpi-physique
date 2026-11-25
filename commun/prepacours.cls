@@ -48,6 +48,7 @@
 \usephysicsmodule{ab, ab.braket, diagmat, doubleprod}
 \usetikzlibrary{calc, angles, quotes, arrows.meta, optics}
 \usetikzlibrary{patterns.meta, shapes.misc}
+% \usetikzlibrary{arrows.meta, positioning}
 
 \setmainfont{fbb}[
   Extension      = .otf,
