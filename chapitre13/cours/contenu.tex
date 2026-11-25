@@ -1,7 +1,9 @@
 \section{Effet de peau}
 \subsection{Modèle de Drüde}
 
-Le conducteur est un réseau de cations. (dessin)
+Le conducteur est un réseau de cations.
+
+schéma 1
 
 Les cations sont fixes et les électrons mobiles.
 Les électrons se déplacent sous l'effet d'un champ électrique.
@@ -45,8 +47,8 @@ Donc $\ds \diffp{\rho}{t} + \frac{\gamma}{\varepsilon_0} \rho = 0$.
 Donc $\ds \rho(M,t) = \rho_0\exp\left(-\frac{\gamma t}{\varepsilon_0}\right)$.
 On a donc une décroissance exponentielle avec un temps caractéristique $\frac {\varepsilon_0}{\gamma} \approx \qty{e-18}{\second}$.
 
-Donc les signaux étudiés varient sur des périodes largement supérieures à \qty{e-14}{\second}.
-Donc $\rho \to 0$ rapidement par rapport à $T$ donc on va considérer $\rho = 0$ dans le milieu.
+Donc les signaux étudiés varient sur des \textbf{périodes largement supérieures à \qty{e-14}{\second}}.
+Donc $\rho \to 0$ rapidement par rapport à $T$ donc \textbf{on va considérer $\rho = 0$ dans le milieu}.
 
 \subsection{Équation de propagation}
 
@@ -68,7 +70,7 @@ Comparons $\gamma \vec E$ et $\varepsilon_0 \diffp{\vec E}{t}$ :
 
 Équation différentielle vérifiée par $\vec j$ :
 \begin{align*}
-	& \rot{\rot{\vec j }} = \grad{\div{\vec j }} - \Delta \vec j \\
+	& \rot{\rot{\vec j }} = \grad{\divergence{\vec j }} - \Delta \vec j \\
 	& \rot{(- \gamma \diffp{\vec B}{t})} = - \Delta \vec j \\
 	& - \gamma \diffp{\mu_0 \gamma \vec j \frac 1 {\gamma}}{t} = - \Delta \vec j \\
 	& \Delta \vec j = \gamma \mu_0 \diffp{\vec j}{t}
@@ -88,8 +90,9 @@ Donc : $\uline{k}^2 = \underbrace{- i}_ {e^{-i \frac{\pi}2}} \omega \gamma \mu_0
 
 Donc $\uline{k} = \pm \frac{1 -i}{\sqrt 2} \sqrt{\omega \gamma \mu_0}$ $\Rightarrow$ $\uline{k} \pm \frac{1-i}{\delta}$ avec $\delta = \sqrt{\frac 2 {\gamma \mu_0 \omega}}$.
 Dans le contexte étudié, on veut que la partie réelle de $\uline{k}$ soit positive donc on prend $\uline{k} = \frac{1-i}{\delta}$.
+
+\begin{formule}{}{}
 Donc :
-\begin{formule}{}{}	
 \begin{equation*}
   \underline{\vec{j}} 
   = \underline{\vec{j}}_0 \, \mathrm{e}^{i \left(\omega t - \frac{1-i}{\delta}z\right)} 
@@ -98,3 +101,91 @@ Donc :
     \underbrace{\mathrm{e}^{i \left(\omega t - \frac{z}{\delta}\right)}}_{\text{propagation } (v_\varphi = \omega \delta)}
 \end{equation*}
 \end{formule}
+
+\textbf{Application numérique :}
+$\gamma_{cu} = \qty{6e7}{\siemens\per\meter}$.
+Et $f = \qty{50}{\hertz}$, $\delta = \qty{9e3}{\meter}$ ou $f = \qty{50}{\mega\hertz}$, $\delta = \qty{2e-5}{\meter}$ 
+
+\uline{En TP :}
+
+schéma 4
+
+Les fils ordinaires sont utiles à basses fréquences.
+À hautes fréquences on utilise les cables coaxiaux.
+Enfin, à très hautes fréquences on utilisera des guides d'onde / de la fibre optique.
+
+Quand on augmente la fréquence on passe de la propagation libre à de la propagation guidée pour perdre moins d'énergie.
+
+\begin{definition}{}{}
+	On appelle $\delta$ l'épaisseur de peau.
+\end{definition}
+
+\uline{Modèle du conducteur parfait :} on regarde ce qu'il se passe pour un conducteur de conductivité $\gamma \to + \infty$.
+
+\marginenote{À retenir}{Toutes ces variables sont nulles dans le conducteur parfait.}
+
+Donc $\delta \to 0$ $\Rightarrow$ $ \vec j = \vec 0$, donc $\vec E = \vec 0$ et $\vec B = \vec 0$.
+
+\uline{Autre justification :} (si on ne connait pas l'expression de $\delta$),
+on raisonne sur $p_J = \vec j \cdot \vec E$ avec $\vec j = \gamma \vec E$, donc $p_J = \gamma E^2$.
+
+$p_J$ ne peut pas diverger donc $E \to 0$ quand $\gamma \to + \infty$.
+
+\subsection{Aspects énergétiques}
+
+\marginenote{Remarque}{On a choisi $E$ polarisé rectilignement selon $\vec u_x$.}
+
+$\vec j = j_0 e^{- \frac z {\delta}} \cos(\omega t - \frac z {\delta}) \vec u_x$.
+Donc $\vec E = \frac {j_0}{\gamma} e^{- \frac z {\delta}} \cos(\omega t - \frac z {\delta}) \vec u_x$.
+
+Par Maxwell-Faraday : $\rot{\vec E} = - \diffp{\vec B}{t}$, donc :
+\[- \diffp{\vec B}{t} = \frac{j_0}{\gamma} \left(\left(- \frac 1 {\delta}\right) \cos\left(\omega t - \frac z {\delta}\right) - \left(-\frac z {\delta}\right)\sin\left(\omega t - \frac z {\delta}\right)\right) e^{- \frac z {\delta}} \vec u_y\]
+
+Donc :
+\[\diffp{\vec B}{t} = \frac{j_0}{\gamma \delta} \left(\cos\left(\omega t - \frac z {\delta}\right) - \sin\left(\omega t - \frac z {\delta}\right)\right) e^{- \frac z {\delta}} \vec u_y\]
+
+\begin{formule}{}{}
+Donc :
+\[\vec B = \frac{j_0}{\gamma \delta \omega} \left(\sin\left(\omega t - \frac z {\delta}\right) + \cos\left(\omega t - \frac z {\delta}\right)\right) e^{- \frac z {\delta}} \vec u_y\]
+\end{formule}
+
+\begin{remarque}
+	$\frac {cB}{E} \sim \frac c {\delta \omega} \sim c \sqrt{\frac{\mu_0 \gamma}{2 \omega}} \sim \frac{3 10^8}{\sqrt \omega}$.
+	Donc le champ magnétique est plus grand que $\frac E c$.
+\end{remarque}
+
+schéma 5
+
+\uline{Puissance moyenne dissipée par effet Joule dans le matériau :}
+$\langle \vec j \cdot \vec E \rangle = \frac {j_0^2}{2 \gamma} e^{- \frac {2z} \delta}$.
+
+\begin{align*}
+	P_J &= \int_{x=0}^a \int_{y=0}^b \int_{z=0}^L \frac{j_0^2}{2\gamma} e^{- \frac{2z} \delta} \dx \dy \dz \\
+	&= \frac{j_0^2 ab}{2\gamma} \int_{z=0}^L e^{- \frac{2z} \delta} \dz \\
+	&= \frac{j_0^2 ab}{2\gamma} \left(- \frac \delta 2\right)\left(e^{- \frac{2L} \delta} - 1\right) \\
+	& \approx \frac{j_0^2 ab \delta}{4 \gamma}
+\end{align*}
+
+\uline{Flux moyen du vecteur de Poynting en $z = 0$ :}
+
+$\vec \pi = \frac {\vec E \wedge \vec B}{\mu_0}$. Donc $\vec \pi(z=0) = \frac{j_0^2}{\gamma^2\delta\omega\mu_0} \left(\sin(\omega t)\cos(\omega t) + \cos^2(\omega t)\right) \vec u_z$.
+
+Donc $\langle \vec \pi(z=0) \rangle = \frac{j_0^2}{2\gamma^2\delta\omega\mu_0} \vec u_z$.
+
+Calculons : $\int\int_{\text{surface d'entrée}} \langle \vec \pi \rangle \cdot \vec {\dS} = \frac{j_0^2 ab}{2\gamma^2\delta\omega\mu_0}$.
+
+En moyenne toute la puissance entrant en $z = 0$ est dissipée par effet Joule.
+
+\begin{remarque}	
+C'est un autre cas d'induction.
+\end{remarque}
+
+\begin{remarque}
+	$\diffp{u}{t} \divergence{\vec \pi} = - \vec j \cdot \vec E$.
+
+	En RSF : $\ds \langle \diffp{u}{t} \rangle_T = \frac 1 T \int_0^T \diffp{u(t)} t \dt = 0$.
+
+	Donc $\divergence{\langle \vec \pi \rangle} = - \langle \vec j \cdot \vec E \rangle$.
+
+	Si $\vec j = 0$, $\langle \vec \pi \rangle$ est à flux conservatif.
+\end{remarque}
