@@ -2,9 +2,29 @@
 \begin{tikzpicture}
   \coordinate (O) at (0,0);
   \coordinate (M) at (10:3);
-  \draw[->] (O) node[above]{O} node[below]{$q_0$} node[cross]{}
+  \draw (O) node[above]{O} node[below]{$q_0$} node[cross]{}
   -- node[above]{$r$} 
   (M) node[above]{M} node[below]{$q_M$} node[cross]{};
+\end{tikzpicture}
+
+% Volume avec charges ponctuelles
+\begin{tikzpicture}
+  \draw (0,2) node[cross]{} node[right]{M} (2,1) node{D};
+  \draw[thick] plot[smooth cycle, tension=0.7] coordinates{
+    (0,0)
+    (0,1)
+    (.5,1)
+    (1.5,2.5)
+    (1.8,1)
+    (2,0)
+    (1,0)
+  };
+  \foreach \coord in {(1,1.6),(1.2,1.1),(.6,.8),(1.5,2),(1.5,.5)} {
+    \fill[dangerred] \coord circle(.05);
+  }
+  \foreach \coord in {(.2,.2),(1.4,1),(1.8,.3),(1,.6),(.8,1.2)} {
+    \fill[navyblue] \coord circle(.05);
+  }
 \end{tikzpicture}
 
 % Champ électrique
@@ -20,6 +40,22 @@
   }
 \end{tikzpicture}
 
+% Carte de champ
+\begin{tikzpicture}
+  \draw (0,0) node[below right]{O} (2,1) node[right]{Carte de champ};
+  \foreach \a in {0,...,4} {
+    \draw[->] (0,0) -- (\a*69:1); \draw (\a*69:1) -- (\a*69:2);
+  }
+\end{tikzpicture}
+
+% Carte de champ V2
+\begin{tikzpicture}
+  \draw (0,0) node[below right]{O};
+  \foreach \a in {0,...,2} {
+    \draw[->] (\a*120:2) -- (\a*120:1); \draw[->] (\a*120:1) -- (0,0);
+  }
+\end{tikzpicture}
+
 % Densité surfacique de charge
 \begin{tikzpicture}
   \draw (0,0) -- node[left]{$S$} (0,2) -- (4,2) -- (4,0) -- (0,0);4
@@ -31,10 +67,29 @@
 % Distance noyau-électron
 \begin{tikzpicture}[scale=1.5]
   \fill (1,1) node[right]{proton} circle(0.05);
-  \draw (1,2) node[right]{électron} node[cross]{};
+  \draw (1,2) node[above]{électron} node[cross]{};
   \draw[dashed,forestgreen] (1,1) circle(1);
   \draw[<->,navyblue] (1,1) -- node[left]{$0,5nm$} (1,2);
-  \draw[->,dangerred] (0,0) node[left]{Noyau: $10^{-15}m$}-- (1,1);
+  \draw[->,dangerred] (0,0) node[left]{Noyau: $10^{-15}m$}-- (.9,.9);
+\end{tikzpicture}
+
+% Volume avec nuages chargés
+\begin{tikzpicture}
+  \draw (0,2) node{D};
+  \draw[thick] plot[smooth cycle, tension=0.7] coordinates{
+    (0,0)
+    (.5,1.7)
+    (1.2,1.6)
+    (1.8,1.6)
+    (2.5,1.8)
+    (2.8,1.7)
+    (3,0)
+    (1,0)
+  };
+  \fill[fill=dangerred!60] (.8,.9) ellipse(.6 and .5);
+  \fill[fill=navyblue!60] (2.4,1.1) ellipse(.5 and .6);
+  \draw (1.6,1) node[cross]{} node[below]{P} circle(.15);
+  \draw[->] (1.8,1) -- (3.5,1) node[right]{Petit volume $d\tau$ autour de P};
 \end{tikzpicture}
 
 % Vecteurs colinéaires ?
@@ -42,7 +97,7 @@
   \coordinate (O) at (0,0);
   \coordinate (M) at (10:3);
   \coordinate (ur) at (10:.5);
-  \draw[->] (O) node[above]{O} node[below]{$q_0$} node[cross]{} 
+  \draw (O) node[above]{O} node[below]{$q_0$} node[cross]{} 
     -- node[above]{$r$}
     (M) node[above]{M} node[below]{$q$} node[cross]{};
   \draw[->,forestgreen] (M) -- ++(ur) node[above]{$\vec u_r$};
@@ -87,3 +142,17 @@
   \draw (2,1) -- (3,1) node[above]{U};
   \fill (1.2,1) node[above right=-1]{$e^-$} circle(0.05);
 \end{circuitikz}
+
+% Champ électrique
+\begin{tikzpicture}
+  \draw (0,0) node[cross]{};
+  \draw[thick,forestgreen] (-.4,0) node[cross]{} -- (-2.4,0) node[left]{Lignes de champ}
+  (.8,0) node[cross]{} -- (4.8,0);
+  \draw[->,thick,forestgreen] (-.4,0) -- (-1.4,0); \draw[->,thick,forestgreen] (.8,0) -- (2.8,0);
+  \foreach \size in {1,...,4} {
+    \draw[navyblue] (\size*.2,0) ellipse(\size*.6 and .8*\size);
+    \draw[dangerred] (\size*.2,-\size*.8) node[below]{$\size$};
+    }
+  \draw[dangerred] (-1.5,-2) node[left]{$V_1 > V_2 > V_3 > V_4$};
+  \draw[navyblue] (-1.5,2) node[left]{Surfaces équipotentielles};
+\end{tikzpicture}
