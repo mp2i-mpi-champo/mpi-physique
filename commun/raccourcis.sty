@@ -76,12 +76,13 @@
   \lvspace \qquad \uline{#1 : }
 }
 
-\DeclareMathOperator{\grad}{grad}
 \DeclareMathOperator{\divergence}{div}
 
 \DeclareMathOperator{\rotop}{rot}
+\newcommand{\rot}{\vec{\rotop} \,\,}
 
-\newcommand{\rot}{\vec{\rotop} \,}
+\DeclareMathOperator{\gradop}{grad}
+\newcommand{\grad}{\vec{\gradop} \,\,}
 
 \newcommand{\Det}{
   \operatorname{Det} \,
@@ -103,6 +104,20 @@
 }
 
 \newcommand{\warningsign}{\tikz[baseline=-.75ex] \node[shape=regular polygon, regular polygon sides=3, inner sep=0pt, draw, thick] {\textbf{!}};}
+
+\ExplSyntaxOn
+\NewDocumentCommand{\bettervec}{m}
+ {
+  \tl_if_eq:nnTF { #1 } { i }
+   { \overrightarrow{\imath} }
+   {
+    \tl_if_eq:nnTF { #1 } { j }
+     { \overrightarrow{\jmath} }
+     { \overrightarrow{#1} }
+   }
+ }
+\ExplSyntaxOff
+\let\vec\bettervec
 
 % Fin du package
 \endinput

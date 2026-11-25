@@ -17,4 +17,5 @@ La compilation en ligne sur des sites comme overleaf est aussi possible.
 La compilation s'effectue principalement via le script `compilation.py`, qui a diverses options (utiliser `./compilation.py --help` pour les voir).
 
 ## Informations supplémentaires sur le projet
-Des informations sur les spécificités LaTeX du projet sont disponibles dans [LATEX.md](https://github.com/MP2I-champo/mpi-maths/blob/main/LATEX.md). Des informations sur la structure des dossiers sont aussi disponible dans [TEMPLATE.md](https://github.com/MP2I-champo/mpi-physique/blob/main/TEMPLATE.md).
+Des informations sur les spécificités LaTeX du projet sont disponibles dans [LATEX.md](https://github.com/MP2I-champo/mpi-physique/blob/main/LATEX.md).
+Des informations sur la structure des dossiers sont aussi disponible dans [TEMPLATE.md](https://github.com/MP2I-champo/mpi-physique/blob/main/TEMPLATE.md).

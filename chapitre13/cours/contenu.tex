@@ -120,9 +120,9 @@ Quand on augmente la fréquence on passe de la propagation libre à de la propag
 	On appelle $\delta$ l'épaisseur de peau.
 \end{definition}
 
-\uline{Modèle du conducteur parfait :} on regarde ce qu'il se passe pour un conducteur de conductivité $\gamma \to + \infty$.
+\begin{important}
 
-\marginenote{À retenir}{Toutes ces variables sont nulles dans le conducteur parfait.}
+\uline{Modèle du conducteur parfait :} on regarde ce qu'il se passe pour un conducteur de conductivité $\gamma \to + \infty$.
 
 Donc $\delta \to 0$ $\Rightarrow$ $ \vec j = \vec 0$, donc $\vec E = \vec 0$ et $\vec B = \vec 0$.
 
@@ -130,6 +130,7 @@ Donc $\delta \to 0$ $\Rightarrow$ $ \vec j = \vec 0$, donc $\vec E = \vec 0$ et 
 on raisonne sur $p_J = \vec j \cdot \vec E$ avec $\vec j = \gamma \vec E$, donc $p_J = \gamma E^2$.
 
 $p_J$ ne peut pas diverger donc $E \to 0$ quand $\gamma \to + \infty$.
+\end{important}
 
 \subsection{Aspects énergétiques}
 
@@ -159,12 +160,15 @@ schéma 5
 \uline{Puissance moyenne dissipée par effet Joule dans le matériau :}
 $\langle \vec j \cdot \vec E \rangle = \frac {j_0^2}{2 \gamma} e^{- \frac {2z} \delta}$.
 
-\begin{align*}
-	P_J &= \int_{x=0}^a \int_{y=0}^b \int_{z=0}^L \frac{j_0^2}{2\gamma} e^{- \frac{2z} \delta} \dx \dy \dz \\
-	&= \frac{j_0^2 ab}{2\gamma} \int_{z=0}^L e^{- \frac{2z} \delta} \dz \\
-	&= \frac{j_0^2 ab}{2\gamma} \left(- \frac \delta 2\right)\left(e^{- \frac{2L} \delta} - 1\right) \\
-	& \approx \frac{j_0^2 ab \delta}{4 \gamma}
-\end{align*}
+{
+	\allowdisplaybreaks
+	\begin{align*}
+		P_J &= \int_{x=0}^a \int_{y=0}^b \int_{z=0}^L \frac{j_0^2}{2\gamma} e^{- \frac{2z} \delta} \dx \dy \dz \\
+		&= \frac{j_0^2 ab}{2\gamma} \int_{z=0}^L e^{- \frac{2z} \delta} \dz \\
+		&= \frac{j_0^2 ab}{2\gamma} \left(- \frac \delta 2\right)\left(e^{- \frac{2L} \delta} - 1\right) \\
+		& \approx \frac{j_0^2 ab \delta}{4 \gamma}
+	\end{align*}
+}
 
 \uline{Flux moyen du vecteur de Poynting en $z = 0$ :}
 

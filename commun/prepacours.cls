@@ -257,34 +257,52 @@
       description color=vorange!95!black,
     },
     vexstyle/.style={
-    enhanced,
-    breakable,
-    sharp corners,
-    width=\dimexpr\linewidth-1.8pt\relax,
-    boxrule=0.4pt,
-    colframe=black!25,
-    interior style={left color=vorange!3, right color=white},
-    borderline west={1.8pt}{0pt}{vorange},
-    left=9pt,
-    right=9pt,
-    top=10pt,
-    bottom=7pt,
-    fonttitle=\bfseries\color{vorange!90!black},
-    attach boxed title to top left={
-      xshift=10pt,
-      yshift=-\tcboxedtitleheight/2
-    },
-    boxed title style={
+      enhanced,
+      breakable,
       sharp corners,
-      boxrule=0pt,
-      colframe=white,
-      colback=white,
-      left=4pt,
-      right=4pt,
-      top=0pt,
-      bottom=0pt,
-    }
+      width=\dimexpr\linewidth-1.8pt\relax,
+      boxrule=0.4pt,
+      colframe=black!25,
+      interior style={left color=vorange!3, right color=white},
+      borderline west={1.8pt}{0pt}{vorange},
+      left=9pt,
+      right=9pt,
+      top=10pt,
+      bottom=7pt,
+      fonttitle=\bfseries\color{vorange!90!black},
+      attach boxed title to top left={
+        xshift=10pt,
+        yshift=-\tcboxedtitleheight/2
+      },
+      boxed title style={
+        sharp corners,
+        boxrule=0pt,
+        colframe=white,
+        colback=white,
+        left=4pt,
+        right=4pt,
+        top=0pt,
+        bottom=0pt,
+      }
+  },
+  vbarstyle/.style={
+    blanker,
+    breakable,
+    left=10pt,
+    right=4pt,
+    top=3pt,
+    bottom=3pt,
+    borderline west={2pt}{0pt}{vorange},
+    before skip=10pt,
+    after skip=10pt,
   }
+}
+
+\newenvironment{important}[1][]{%
+  \begin{tcolorbox}[vbarstyle]%
+  \textbf{\color{vorange!95!black}Important\ifblank{#1}{}{~--~\textit{#1}}~:~}%
+}{%
+  \end{tcolorbox}%
 }
 
 \newtcbtheorem[use counter=coursenv, number within=chapitre]{definition}{Définition}{
