@@ -96,10 +96,11 @@
 
 % Raccourci pour mettre une page blanche entre les chapitres
 \newcommand{\pagevide}{
-  \pagestyle{empty}
-  \clearpage
-  \null
-  \clearpage
+  \newpage
+  {
+    \pagestyle{empty}
+    \null\newpage
+  }
   \pagestyle{scrheadings}
 }
 
