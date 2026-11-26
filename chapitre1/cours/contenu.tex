@@ -7,6 +7,9 @@
   (M) node[above]{M} node[below]{$q_M$} node[cross]{};
 \end{tikzpicture}
 
+\section{Loi de Coulomb}
+\subsection{Champ électrique \texorpdfstring{$\vec E$}{E}}
+
 % Volume avec charges ponctuelles
 \begin{tikzpicture}
   \draw (0,2) node[cross]{} node[right]{M} (2,1) node{D};
@@ -25,6 +28,17 @@
   \foreach \coord in {(.2,.2),(1.4,1),(1.8,.3),(1,.6),(.8,1.2)} {
     \fill[navyblue] \coord circle(.05);
   }
+\end{tikzpicture}
+
+% Vecteurs colinéaires ?
+\begin{tikzpicture}
+  \coordinate (O) at (0,0);
+  \coordinate (M) at (10:3);
+  \coordinate (ur) at (10:.5);
+  \draw (O) node[above]{O} node[below]{$q_0$} node[cross]{} 
+    -- node[above]{$r$}
+    (M) node[above]{M} node[below]{$q$} node[cross]{};
+  \draw[->,forestgreen] (M) -- ++(ur) node[above]{$\vec u_r$};
 \end{tikzpicture}
 
 % Champ électrique
@@ -92,6 +106,8 @@
   \draw[->] (1.8,1) -- (3.5,1) node[right]{Petit volume $d\tau$ autour de P};
 \end{tikzpicture}
 
+\subsection{Potentiel électrique}
+
 % Vecteurs colinéaires ?
 \begin{tikzpicture}
   \coordinate (O) at (0,0);
@@ -156,3 +172,8 @@
   \draw[dangerred] (-1.5,-2) node[left]{$V_1 > V_2 > V_3 > V_4$};
   \draw[navyblue] (-1.5,2) node[left]{Surfaces équipotentielles};
 \end{tikzpicture}
+
+\section{Propriétés du champ électrique}
+\subsection{Circulation de \texorpdfstring{$\vec E$}{E}}
+
+\subsection{Flux du champ électrostatique}
