@@ -59,14 +59,14 @@ On écrit les équations de Maxwell :
 	\toprule
 	$\divergence{\vec E} =  0$ &
 	$\divergence{\vec B} = 0$ \\
-	$\rot{\vec E} = - \diff{\vec B}{t}$ &
+	$\rot{\vec E} = - \diffp{\vec B}{t}$ &
 	$\rot{\vec B} = \mu_0 \left( \gamma \vec E + \varepsilon_0 \diffp{\vec E}{t}\right)$ \\
 	\bottomrule
 \end{tabular}
 \end{figure}
 
 Comparons $\gamma \vec E$ et $\varepsilon_0 \diffp{\vec E}{t}$ :
-\[ \frac{\|\gamma \vec E\|}{\|\varepsilon_0 \diffp{\vec E}{t}\|} \sim \frac{\gamma E}{\varepsilon_0 \omega E} = \frac{\gamma}{\varepsilon_0 \omega} \sim \frac{10^18}{\omega} \gg 1\]
+\[ \frac{\|\gamma \vec E\|}{\|\varepsilon_0 \diffp{\vec E}{t}\|} \sim \frac{\gamma E}{\varepsilon_0 \omega E} = \frac{\gamma}{\varepsilon_0 \omega} \sim \frac{10^{18}}{\omega} \gg 1\]
 
 Équation différentielle vérifiée par $\vec j$ :
 \begin{align*}
@@ -88,7 +88,7 @@ Donc : $\uline{k}^2 = \underbrace{- i}_ {e^{-i \frac{\pi}2}} \omega \gamma \mu_0
 
 \marginenote{Remarque}{Retenir ces résultats peut être utile pour l'oral des concours.}
 
-Donc $\uline{k} = \pm \frac{1 -i}{\sqrt 2} \sqrt{\omega \gamma \mu_0}$ $\Rightarrow$ $\uline{k} \pm \frac{1-i}{\delta}$ avec $\delta = \sqrt{\frac 2 {\gamma \mu_0 \omega}}$.
+Donc $\uline{k} = \pm \frac{1 -i}{\sqrt 2} \sqrt{\omega \gamma \mu_0}$ $\Rightarrow$ $\uline{k} = \pm \frac{1-i}{\delta}$ avec $\delta = \sqrt{\frac 2 {\gamma \mu_0 \omega}}$.
 Dans le contexte étudié, on veut que la partie réelle de $\uline{k}$ soit positive donc on prend $\uline{k} = \frac{1-i}{\delta}$.
 
 \begin{formule}{}{}
@@ -193,3 +193,62 @@ C'est un autre cas d'induction.
 
 	Si $\vec j = 0$, $\langle \vec \pi \rangle$ est à flux conservatif.
 \end{remarque}
+
+\section{Réflexion d'une OPPM sur un conducteur parfait}
+
+schéma 6
+
+\begin{remarque}
+	Équation de Maxwell :
+	\[\divergence{\vec E} = \frac \rho {\varepsilon_0}\]
+	schéma 7
+
+	On écrase la boite, on calcule le flux de $\vec E$ (en intégrant sur le volume) et le le rotationel sur un contour.
+	\begin{formule}{}{}
+		Ce qui donne la relation de passage:
+		\[\vec E_2 - \vec E_1 = \frac {\sigma(p)} {\varepsilon_0} \vec n_{12}\]
+	\end{formule}
+	schéma 8
+
+	Il y a la même relation pour le champ magnétique :
+	\[\vec B_2 - \vec B_1 = \mu_0 \vec j_s \wedge \vec n_{12}\]
+	avec $\vec j_s$ le vecteur densité surfacique de courant.
+
+	schéma 9...
+\end{remarque}
+
+\subsection{Expression de l'onde réfléchie}
+
+Le conducteur est parfait donc : $\vec E_2 = \vec 0$ et $\vec n_{12} = \vec u_z$.
+Donc $-\vec E_1 = \frac \sigma {\varepsilon_0} \vec u_z$.
+
+\marginenote[-0.55cm]{Remarque}{On n'est pas sûrs que l'onde réfléchie ait la même pulsation et le même vecteur d'onde.}
+
+Donc $\vec E_1 = \underbrace{\vec E_{0i}}_{\text{pol rect}} e^{i(wt - kz)} + \vec E_{0r} e^{i(w_rt + k_rz)}$.
+
+Dans le vide (car $\divergence{\vec E} = 0$):
+\begin{itemize}
+	\item $\vec E_{0i} \cdot \vec u_z = 0$
+	\item $\vec E_{0r} \cdot \vec u_z = 0$
+\end{itemize}
+
+Or $-\vec E_1 \cdot \vec u_z = \frac {\sigma(p)}{\varepsilon_0} = 0$.
+Donc $\sigma(p) = 0$.
+
+Donc $-\vec E_1 (p,t) = 0$.
+Donc en $z = 0$ : $\vec E_{0i} e^{iwt} + \vec E_{0r} e^{iw_rt} = \vec 0$.
+Donc $w_r = w$ (on peut aussi le justifier par la linéarité du problème), $k_r = \frac \omega c = k$ et $\vec E_{0i} = - \vec E_{0r}$.
+
+Écrivons le champ $\vec E$, on choisit $\vec E_{0i} = E_0 \vec u_x$ :
+\[\uline{\vec E_i} = E_0 e^{i(wt - kz)} \vec u_x\]
+\[\uline{\vec B_i} = \frac {\vec k_i \wedge \vec E_i} \omega = \frac {E_0} c e^{i(wt - kz)} \vec u_y\omega\]
+\[\uline{\vec E_r} = - E_0 e^{i(wt + kz)} \vec u_x\]
+\[\uline{\vec B_r} = \frac {\vec k_r \wedge \uline{\vec E_r}} \omega = \frac {E_0} c e^{i(wt + kz)} \vec u_y\]
+
+Donc :
+\[\uline{\vec E_1} = - 2 i \sin(kz) E_0 e^{iwt} \vec u_x ~ \text{et} ~ \uline{\vec B_1} = 2 \cos(kz) \frac {E_0} c e^{iwt} \vec u_y\]
+
+Donc :
+\[\vec E_1 = 2 E_0 \sin(kz) \sin(wt) \vec u_x ~ \text{et} ~ \vec B_1 = \frac {2 E_0} c \cos(kz) \cos(wt) \vec u_x\]
+
+schéma 10 (ondes stationnaires)

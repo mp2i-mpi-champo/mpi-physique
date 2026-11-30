@@ -328,8 +328,19 @@
 
 \newtcbtheorem[use counter=coursenv, number within=chapitre]{formule}{Formule}{
   vbase,
-  colback=white,
-  fontupper=\itshape
+  colframe=vorange,
+  % boxrule=1.4pt,
+  colback=vorange!15,
+  fontupper=\normalfont\upshape,
+  overlay={
+    \node[
+      fill=vorange!95!black,
+      text=white,
+      font=\bfseries\small,
+      circle,
+      inner sep=2pt
+    ] at ([xshift=-15pt]frame.west) {$\equiv$};
+  }
 }{formule}
 
 \newtcbtheorem[use counter=coursenv, number within=chapitre]{corollaire}{Corollaire}{
@@ -605,7 +616,7 @@
       {\color{vorange!30}\hrule height 0.6pt}\par
       \vspace{0.8em}
       {\normalsize\scshape\color{black!70} 
-          Cours de mathématiques en maths spé
+          Cours de physique en maths spé
       }
     \end{tcolorbox}
   \end{center}
