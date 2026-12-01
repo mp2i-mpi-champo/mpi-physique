@@ -224,7 +224,7 @@ Donc $-\vec E_1 = \frac \sigma {\varepsilon_0} \vec u_z$.
 
 \marginenote[-0.55cm]{Remarque}{On n'est pas sûrs que l'onde réfléchie ait la même pulsation et le même vecteur d'onde.}
 
-Donc $\vec E_1 = \underbrace{\vec E_{0i}}_{\text{pol rect}} e^{i(wt - kz)} + \vec E_{0r} e^{i(w_rt + k_rz)}$.
+Donc $\vec E_1 = \underbrace{\vec E_{0i}}_{\text{pol rect}} e^{i(\omega t - kz)} + \vec E_{0r} e^{i(\omega_rt + k_rz)}$.
 
 Dans le vide (car $\divergence{\vec E} = 0$):
 \begin{itemize}
@@ -236,19 +236,89 @@ Or $-\vec E_1 \cdot \vec u_z = \frac {\sigma(p)}{\varepsilon_0} = 0$.
 Donc $\sigma(p) = 0$.
 
 Donc $-\vec E_1 (p,t) = 0$.
-Donc en $z = 0$ : $\vec E_{0i} e^{iwt} + \vec E_{0r} e^{iw_rt} = \vec 0$.
-Donc $w_r = w$ (on peut aussi le justifier par la linéarité du problème), $k_r = \frac \omega c = k$ et $\vec E_{0i} = - \vec E_{0r}$.
+Donc en $z = 0$ : $\vec E_{0i} e^{i\omega t} + \vec E_{0r} e^{i\omega_rt} = \vec 0$.
+Donc $\omega_r = \omega$ (on peut aussi le justifier par la linéarité du problème), $k_r = \frac \omega c = k$ et $\vec E_{0i} = - \vec E_{0r}$.
 
 Écrivons le champ $\vec E$, on choisit $\vec E_{0i} = E_0 \vec u_x$ :
-\[\uline{\vec E_i} = E_0 e^{i(wt - kz)} \vec u_x\]
-\[\uline{\vec B_i} = \frac {\vec k_i \wedge \vec E_i} \omega = \frac {E_0} c e^{i(wt - kz)} \vec u_y\omega\]
-\[\uline{\vec E_r} = - E_0 e^{i(wt + kz)} \vec u_x\]
-\[\uline{\vec B_r} = \frac {\vec k_r \wedge \uline{\vec E_r}} \omega = \frac {E_0} c e^{i(wt + kz)} \vec u_y\]
+\[\uline{\vec E_i} = E_0 e^{i(\omega t - kz)} \vec u_x\]
+\[\uline{\vec B_i} = \frac {\vec k_i \wedge \vec E_i} \omega = \frac {E_0} c e^{i(\omega t - kz)} \vec u_y\]
+\[\uline{\vec E_r} = - E_0 e^{i(\omega t + kz)} \vec u_x\]
+\[\uline{\vec B_r} = \frac {\vec k_r \wedge \uline{\vec E_r}} \omega = \frac {E_0} c e^{i(\omega t + kz)} \vec u_y\]
 
 Donc :
-\[\uline{\vec E_1} = - 2 i \sin(kz) E_0 e^{iwt} \vec u_x ~ \text{et} ~ \uline{\vec B_1} = 2 \cos(kz) \frac {E_0} c e^{iwt} \vec u_y\]
+\[\uline{\vec E_1} = - 2 i \sin(kz) E_0 e^{i\omega t} \vec u_x ~ \text{et} ~ \uline{\vec B_1} = 2 \cos(kz) \frac {E_0} c e^{i\omega t} \vec u_y\]
 
 Donc :
-\[\vec E_1 = 2 E_0 \sin(kz) \sin(wt) \vec u_x ~ \text{et} ~ \vec B_1 = \frac {2 E_0} c \cos(kz) \cos(wt) \vec u_x\]
+\[\vec E_1 = 2 E_0 \sin(kz) \sin(\omega t) \vec u_x ~ \text{et} ~ \vec B_1 = \frac {2 E_0} c \cos(kz) \cos(\omega t) \vec u_y\]
 
 schéma 10 (ondes stationnaires)
+
+schéma 11
+
+\subsection{Aspects énergétiques}
+
+$\langle \vec \pi_i \rangle = \frac12 \re\left(\frac{\vec E_i \wedge \vec B_i^*}{\mu_0}\right) = \frac {E_0^2}{2\mu_0} \vec u_z$
+et $\langle \vec \pi_r \rangle = \frac12 \re\left(\frac{\vec E_r \wedge \vec B_r^*}{\mu_0}\right) = \frac{E_0^2}{2\mu_0} \vec u_z$.
+
+On peut définir un coefficient de réflexion $R = \frac{\|\langle \vec \pi_r \rangle\|}{\|\langle \vec \pi_i \rangle \|}$, ici on a $R = 1$.
+
+\begin{remarque}
+	Si on prend une onde stationnaire comme dans la sous-partie précédente,
+	\[\vec \pi_1 = \frac{4E_0^2}{\mu_0} \sin(2kz) \sin(2 \omega t) \vec u_z\]
+	donc $\langle \vec \pi_1 \rangle = 0$, il n'y a pas de propagation de l'énergie.
+\end{remarque}
+
+\section{Application aux cavités à une dimension}
+\subsection{Cavités à une dimension}
+
+schéma 12 ><
+
+\uline{\textbf{Idée :}} chercher la solution sous la forme d'une onde stationnaire.
+\[\vec E = f(z)g(t) \vec u_x\]
+pour $z \in \inter 0 L$ tel que $\divergence{\vec E} = 0$.
+Comme on a choisi $\vec u_x$, la polarisation est rectiligne.
+
+En $z = 0$ : $\vec E(0,t) - \vec E_1 = \frac \sigma {\varepsilon_0} \vec u_z = f(0)g(t) \vec u_x = \frac \sigma {\varepsilon_0} \vec u_z$.
+
+Donc $f(0) = 0$ et $\sigma = 0$.
+De même $f(L) = 0$.
+
+$\vec E$ doit être solution des équations de Maxwell dans le vide
+$\Rightarrow$ donc $\vec E$ est solution de l'équation de propagation :
+\[\Delta \vec E - \frac 1 {c^2} \diffp{\diffp{E}{t}}{t} = \vec 0 \]
+
+Donc $f''(z)g(t) - \frac 1 {c^2} f(z)g''(t) = 0$.
+
+On fait la méthode de séparation des variables :
+\[\frac{f''(z)}{f(z)} = \frac 1 {c^2} \frac {g''(t)}{g(t)} = cste = - k^2\]
+
+avec $k^2 \geqslant 0$ car sinon $f$ ne pourrait s'annuler deux fois.
+
+Donc $f''(z) + k^2 f(z) = 0$ et $g''(t) + c^2 k^2 g(t) = 0$.
+
+Donc $f(z) = A\cos(kz) + B\sin(kz)$, soit $A + 0 \times B = 0$ et $\sin(kL) = 0$.
+
+$\rightarrow$ $k = \frac {n\pi} L$ avec $n \in \N^*$
+donc $f(z) = B \sin\left(\frac {n\pi} L z\right)$
+
+schéma 13 UwU
+
+On remplace dans l'équation de $g$, et on a $g(t) = C\cos\left(\frac{n\pi c} L t + \varphi\right)$.
+
+Chaque $n$ correspond à un \emph{mode propre} de la cavité et
+$E(z,t)$ correspond à une combinaison linéaire de modes propres.
+\[E(z,t) = \sum_{n=1}^{+\infty} E_{0n} \sin\left(\frac{n\pi c} L\right) \cos\left(\frac{n\pi c} L t + \varphi_n\right)\]
+$E_{0n}$ et $\varphi_n$ sont déterminés par les conditions initiales.
+
+
+On choisit $\vec E = E_0 \sin\left(\frac{n\pi z} L\right) \cos\left(\frac{n\pi c} L t\right) \vec u_x$.
+
+\begin{align*}
+	- \diffp{\vec B} t &= \rot{\vec E} \\
+	&= E_0 \frac{n\pi} L \cos\left(\frac{n\pi z} L\right)\cos\left(\frac{n\pi c} L t\right) \vec u_y
+\end{align*}
+
+Donc :
+\[\vec B = - \frac{E_0} c \cos\left(\frac{n\pi z} L\right)\sin\left(\frac{n\pi c} L t\right) \vec u_y\]
+
+$\langle u_{el} \rangle = \left\langle \frac{\varepsilon_0 E^2} 2 \right\rangle = \frac{\varepsilon_0 E_0^2} 4 \sin^2\left(\frac{n\pi z} L\right)$.
