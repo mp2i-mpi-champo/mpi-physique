@@ -127,9 +127,9 @@
   \def\phivec{55}
   
   \coordinate (O) at (0,0,0);
-  \draw[thick,->] (0,0,0) -- (1,0,0) node[below left=-3]{$x$};
-  \draw[thick,->] (0,0,0) -- (0,1,0) node[right=-1]{$y$};
-  \draw[thick,->] (0,0,0) -- (0,0,1) node[above=-1]{$z$};
+  \draw[thick,->] (O) -- (1,0,0) node[below left=-3]{$x$};
+  \draw[thick,->] (O) -- (0,1,0) node[right=-1]{$y$};
+  \draw[thick,->] (O) -- (0,0,1) node[above=-1]{$z$};
   
   \tdplotsetcoord{M}{\rvec}{\thetavec}{\phivec}
   \draw[thick,->,dangerred] (O)  -- (M) node[below=2, left=2]{$r$} node[above=2] {M};

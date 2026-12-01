@@ -3,7 +3,19 @@
 
 Le conducteur est un réseau de cations.
 
-schéma 1
+\begin{tikzpicture}
+	\foreach \x in {0,...,3}{
+		\foreach \y in {0,...,1} {
+			\draw (\x,\y) node[cross,rotate=45,dangerred]{} circle(.2);
+		}
+		\pgfmathsetmacro{\rem}{int(mod(\x, 2))}
+		\draw[->,navyblue] (\x+.2,\rem*.6+.2) -- (\x+.8,.8-.6*\rem);
+	}
+	\draw[->] (2,1.5) -- node[above,forestgreen]{$\vec E$} (1,1.5);
+	\fill[navyblue] (4,0) circle(.05) node[right]{$e^-$};
+	\draw (6,1) node[cross,rotate=45,dangerred]{} circle(.2) node[right=2]{Cation fixe};
+	\draw (6,0) node[navyblue]{$e^-$} node[right=2]{Électrion mobile};
+\end{tikzpicture}
 
 Les cations sont fixes et les électrons mobiles.
 Les électrons se déplacent sous l'effet d'un champ électrique.
@@ -159,7 +171,19 @@ Donc :
 	Donc le champ magnétique est plus grand que $\frac E c$.
 \end{remarque}
 
-schéma 5
+% Grand parallélépipède
+\tdplotsetmaincoords{60}{75}
+\begin{tikzpicture}[tdplot_main_coords]
+	\draw[thick,->] (0,0,0) -- (0,0,3) node[above=-1]{$x$};
+  	\draw[thick,->] (0,0,0) -- (3,0,0) node[below left=-3]{$y$};
+  	\draw[thick,->] (0,0,0) -- (0,5,0) node[right=-1]{$z$};
+
+	\draw[navyblue]
+		(0,0,0) -- node[left]{$a$} (0,0,2) -- (2,0,2) -- (2,0,0) -- node[left]{$b$} (0,0,0)
+		(0,0,0) -- (0,4,0) (0,0,2) -- node[above]{$L \gg a,b,\delta$} (0,4,2) node[above=3]{grand parallélépipède}
+		(2,0,2) -- (2,4,2) (2,0,0) -- (2,4,0)
+		(0,4,0) -- (2,4,0) -- (2,4,2) -- (0,4,2) -- (0,4,0);	
+\end{tikzpicture}
 
 \uline{Puissance moyenne dissipée par effet Joule dans le matériau :}
 $\langle \vec j \cdot \vec E \rangle = \frac {j_0^2}{2 \gamma} e^{- \frac {2z} \delta}$.
