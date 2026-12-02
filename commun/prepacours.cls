@@ -47,7 +47,7 @@
 
 \usephysicsmodule{ab, ab.braket, diagmat, doubleprod}
 \usetikzlibrary{calc, angles, quotes, arrows.meta, optics}
-\usetikzlibrary{patterns.meta, shapes.misc}
+\usetikzlibrary{patterns.meta, shapes.misc, shapes.geometric}
 % \usetikzlibrary{arrows.meta, positioning}
 
 \setmainfont{fbb}[
