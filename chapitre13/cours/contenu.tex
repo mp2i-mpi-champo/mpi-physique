@@ -271,6 +271,7 @@ schéma 6
 	schéma 7
 
 	On écrase la boite, on calcule le flux de $\vec E$ (en intégrant sur le volume) et le rotationel sur un contour.
+	\marginenote{Remarque}{$\sigma$ est la densité de charges surfacique.}
 	\begin{formule}{}{}
 		Ce qui donne la relation de passage:
 		\[\vec E_2 - \vec E_1 = \frac {\sigma(p)} {\varepsilon_0} \vec n_{12}\]
@@ -389,3 +390,76 @@ Donc :
 \[\vec B = - \frac{E_0} c \cos\left(\frac{n\pi z} L\right)\sin\left(\frac{n\pi c} L t\right) \vec u_y\]
 
 $\langle u_{el} \rangle = \left\langle \frac{\varepsilon_0 E^2} 2 \right\rangle = \frac{\varepsilon_0 E_0^2} 4 \sin^2\left(\frac{n\pi z} L\right)$.
+
+\subsection{Guide d'onde}
+
+schéma 14
+
+schéma 15
+
+$\vec E$ est de la forme $e^{(i(\omega t - kx))}$
+$\rightarrow$ on veut envoyer un signal selon $+ \vec u_x$.
+
+Cependant, la présence des conducteurs métalliques impose un forme du type $f(z) e^{i(\omega t - kx)}$.
+$f(z)$ est là pour tenir compte des conditions en $z = 0$ et $z = a$.
+
+On cherche la polarisation à utiliser : $\vec E(M,t) = f(z)e^{i(\omega t - kx)} \vec u_y$ (pour avoir $\divergence{\vec E} = 0$), l'onde n'est pas plane.
+On étudie ici un mode transverse mais on pourrait aussi prendre $\vec E$ selon deux vecteurs.
+
+$\vec E$ doit être solution de l'équation de propagation :
+\[\Delta \vec E - \frac 1 {c^2} \diffp{\diffp{\vec E}t} t = \vec 0\]
+
+\notedanger{Ici $k \neq \frac \omega c$ car l'onde n'est pas une OPPM.}
+
+Donc $- k^2 f(z) + f''(z)  + \frac{\omega^2}{c^2} f(z) = 0$.
+Donc $f''(z) + \left(\frac{\omega^2}{c^2} - k^2\right)f(z) = 0$. 
+
+En $z = 0$ : $f(0)e^{i(\omega t - kx)} \vec u_y - \vec 0 = \frac{\sigma(x,t)}{\varepsilon_0} \vec u_z$.
+Donc $\sigma = 0$ et $f(0) = 0$.
+
+Conditions aux limites : $f(0) = f(a) = 0$.
+
+$f(z)$ doit s'annuler deux fois $\Rightarrow$ $\frac{\omega^2}{c^2} - k^2 = K^2 \geqslant 0$.
+
+Donc :
+\[f(z) = A\cos(Kz) + B\sin(Kz)\]
+Et  $f(0) = A = 0$ et $f(a) = A\cos(Ka) + B\sin(Ka) = 0$ donc $K = \frac{n\pi}{a}, n \in \N^*$.
+
+Pour $n$ fixé,
+$\vec E_n = E_{0n} \sin\left(\frac{n\pi z} a \right) e^{i(\omega t - kx)} \vec u_y$
+avec $k^2 = \frac{\omega^2}{c^2} - \left(\frac{n\pi}{a}\right)^2$.
+
+Pour qu'il y ait propagation il faut $k^2 > 0$ $\Rightarrow$ $\omega > \frac{n \pi c} a$.
+
+\begin{remarque}
+	Si $k$ était imaginaire pur, on aurait $k = - \frac i \delta$.
+	Donc $E = E_0 \sin\left(\frac{n \pi z} a\right) e^{- \frac x \delta} e^{i \omega t}$,
+	une onde evanescente...
+\end{remarque}
+
+On introduit $\omega_c = \frac{\pi c} a$.
+Il faut donc $\omega > \omega_c$, filtrage passe haut.
+
+$\rightarrow$ Déterminons $v_\varphi$ et $v_g$.
+
+$v_\varphi = \frac \omega k = \frac \omega {\sqrt{\frac{\omega^2}{c^2} - \left(\frac{n \pi} a\right)^2}} = \frac c {\sqrt{1 - \frac{n^2\omega_c^2}{\omega^2}}}$,
+le milieu est dispersif.
+
+On différencie : $2 k \text{d}k = \frac{2 \omega \text{d} \omega}{c^2}$ $\Rightarrow$ $v_\varphi \times v_g = c^2$
+$\Rightarrow$ $v_g = c \sqrt{1 - \frac{n^2\omega^2_c}{\omega^2}}$, les deux modes ne se propagent pas à la même vitesse.
+
+Pour $n = 1$,
+$\vec E = E_{01} \frac 1 {2i} \left(e^{i(\omega t - \overbrace{(kx - \frac{\pi z} a))}^{\vec k_1 \cdot \vec r}} - e^{i(\omega t - \overbrace{(kx + \frac{\pi z} a))}^{\vec k_2 \cdot \vec r}}\right) \vec u_y$.
+
+On peut voir cette solution comme somme de deux OPPM.
+
+schéma 16
+
+\begin{align*}
+	- \diffp{\vec B} t &= \rot{\vec E} \\
+	&= -ik E \vec u_z - E_0 \frac{\pi z} a \cos\left(\frac{\pi z} a\right) e^{i(\omega t - kx)} \vec u_x 
+\end{align*}
+
+On intègre :
+$\vec B = E_0 \left(\frac k \omega \sin\left(\frac{\pi z} a\right)\vec u_z + \frac{\pi z}{i \omega a} \cos\left(\frac{\pi z} a\right) \vec u_x\right) e^{i(\omega t - kx)}$.
+Ici $\vec B$ n'est pas transverse.
