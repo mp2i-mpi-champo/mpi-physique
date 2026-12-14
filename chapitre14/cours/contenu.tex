@@ -1,0 +1,197 @@
+\begin{definition}{Référentiel}{}
+	On peut associer un référentiel à un solide par la donnée :
+	\begin{itemize}
+		\item D'un repère $(O, \vec i, \vec j, \vec k)$ lié au solide.
+		\item D'une horloge.
+	\end{itemize}
+\end{definition}
+
+\begin{remarque}
+	En mécanique classique changer de référentiel ne change pas l'horloge, le temps est invariant.
+
+	En mécanique relativiste par contre, l'horloge dépend du référentiel.
+\end{remarque}
+
+\begin{definition}{Référentiels classiques}{}
+	\begin{enumerate}
+		\item Copernic : origine au centre de masse du système solaire, axes fixes dirigés vers des étoiles lointaines.
+		\item Héliocentrique : origine au centre de masse du soleil, même axes que celui de Copernic (on fait juste une translation).
+		\item Géocentrique : origine au centre de masse de la terre, les axes du référentiel ne tournent pas (on fait une translation quasi-circulaire de ceux de Copernic).
+		\item Terrestre : lié au sol, en rotation par rapport au référentiel géocentrique.
+	\end{enumerate}
+\end{definition}
+
+On va noter $R_0 = (O_0, \vec i_0, \vec j_0, \vec k_0)$ le référentiel \emph{absolu}
+et on note $\vec{O_0M} = x_0 \vec i_0 + y_0 \vec j_0 + z_0 \vec k_0$.
+
+Et $R = (O, \vec i, \vec j, \vec k)$ le référentiel \emph{relatif}
+et on note $\vec{OM} = x \vec i + y \vec j + z \vec k$.
+
+\uline{Rappel :}
+si on a $A$ et $B$ deux points liés au solide $R$ alors $\vec v_{B/R_0} = \vec v_{A/R_0} + \vec \Omega \wedge \vec{AB}$.
+Avec $\vec \Omega$ le vecteur rotation de $R$ par rappor à $R_0$.
+
+Donc $\diff{\vec i} t )_{R_0} = \vec \Omega \wedge \vec i$ (de même pour les autres vecteurs unitaires).
+
+\section{Changements de référentiels}
+\subsection{Loi de composition des vitesses}
+
+$\diff{\vec{O_0M}} t )_{R_0} = \dot x_0 \vec i_0 + \dot y_0 \vec j_0 + \dot z_0 \vec k_0$.
+
+$\diff{\vec{O_0M}} t )_{R_0} = \diff{\vec{O_00}} t )_{R_0} + \diff{\vec{0M}} t )_{R_0}$.
+
+$\diff{\vec{0M}} t )_{R_0} = \underbrace{\dot x \vec i + \dot y \vec j + \dot z \vec k}_{\diff{\vec{OM}} t )_R} + x \vec \Omega \wedge \vec i + y \vec \Omega \wedge \vec j + z \vec \Omega \wedge \vec k$.
+
+$\underbrace{\diff{\vec{O_0M}} t )_{R_0}}_{\vec v_a} = \underbrace{\diff{\vec{O_00}} t )_{R_0} + \vec \Omega \wedge \vec{OM}}_{\vec v_e} + \underbrace{\diff{\vec{0M}} t )_R}_{\vec v_r}$.
+
+\begin{formule}{Loi de composition des vitesses}{}
+	\[\vec v_a = \vec v_e + \vec v_r\]
+	Avec :
+	\begin{itemize}
+		\item $\vec v_a$ la vitesse absolue (vitesse de $M$ par rapport à $R_0$).
+		\item $\vec v_e$ la vitesse d'entrainement (vitesse du point $P$ fixe dans $R$ qui coïncide avec $M$ à $t$).
+		\item $\vec v_r$ la vitesse relative (vitesse de $M$ par rapport à $R$).
+	\end{itemize}
+\end{formule}
+
+\uline{Cas de la translation :}
+\begin{itemize}
+	\item $\vec \Omega = \vec 0$.
+	\item Tous les points de $R$ ont la même vitesse par rapport à $R_0$.
+\end{itemize}
+
+$\Rightarrow$ $\vec v_a = \vec v_{0/R_0} + \vec v_r$.
+
+\uline{Rotation autour d'un axe fixe :}
+$\vec \Omega = \omega \vec k$, $\vec v_{0/R_0} = \vec 0$ et $\vec v_e = \vec \Omega \wedge \vec OM$.
+
+schéma 1
+
+\uline{Application :}
+
+schéma 2
+
+$\vec v_g = \vec v_{I_2/R_0} - \vec v_{I_1/R_0}$.
+Donc la vitesse de glissement ne dépend pas du référentiel car $I_1$ et $I_2$ ont le même point coïncident $I$ (la vitesse d'entraînement s'annule).
+
+\subsection{Composition des accélérations}
+
+\begin{formule}{Loi de composition des accélérations}{}
+	\[\vec a_a = \vec a_r + \vec a_e + \vec a_c\]
+	Avec :
+	\begin{itemize}
+		\item $\vec a_a$ l'accélération absolue (accélétation de $M$ par rapport à $R_0$).
+		\item $\vec a_r$ l'accélération relative (accélération de $M$ par rapport à $R$).
+		\item $\vec a_e$ l'accélération d'entraînement (accélération du point $P$ fixe dans $R$ qui coïncide avec $M$ à $t$).
+		\item $\vec a_c = 2 \vec \Omega \wedge \vec v_r$ l'accélération de Coriolis.
+	\end{itemize}
+\end{formule}
+
+\begin{remarque}
+	Dans une position d'équilibre dans $R$ on a $\vec v_r = \vec 0$.
+\end{remarque}
+
+\uline{Cas de la translation :}
+$\vec \Omega = \vec 0$, tous les points de $R$ ont la même accélération par rapport à $R_0$.
+Donc $\vec a_c = \vec 0$ et $\vec a_e = \vec a_0 )_{R_0}$.
+
+\uline{Rotation autour d'un axe fixe :}
+
+schéma 3
+$\vec a_e = - \omega^2 \vec{HM}$.
+
+schéma 4
+
+\section{Dynamique dans un référentiel non galiléen}
+
+\begin{definition}{Référentiel Galiléen}{}
+	Deux alternatives :
+	\begin{itemize}
+		\item Un référentiel galiléen est un système d'axes et de temps (le temps est invariant pour tous les référentiels galiléens) où on vérifie les lois de la mécanique classique.	
+		\item On postule l'existence de référentiels dits galiléens par rapport auxquels un système isolé a un mouvement de translation rectiligne uniforme.
+	\end{itemize}
+\end{definition}
+
+Dans ce qui suit $R_0$ est un référentiel galiléen et $R$ est en mouvement par rapport à $R_0$.
+
+\subsection{Lois de la dynamique dans $R$}
+
+\uline{Système :}
+point matériel $M$.
+
+Dans $R_0$ on peut écrire le principe fondamental : $m \vec a_a = \sum \vec F_{ext}$.
+
+Loi de composition des accélérations :
+$\vec a_a = \vec a_r + \vec a_e + \vec a_c$.
+
+Donc $m(\vec a_r + \vec a_e + \vec a_c) = \sum F_{ext}$.
+
+\begin{important}
+On peut donc écrire le principe fondamental dans un référentiel non galiléen
+à condition d'ajouter deux pseudo-forces $\vec f_{ie} = - m \vec a_e$ force d'inertie d'entraînement
+et $\vec f_{ic} = - m \vec a_c$ force d'inertie de Coriolis avec $\vec a_c = 2 \vec \Omega \wedge \vec v_r$.
+\end{important}
+
+\begin{remarque}
+	Si $R$ est en translation rectiligne uniforme par rapport à $R_0$,
+	$\vec \Omega = \vec 0$ (translation) et $\vec a_0 = \vec 0$ (rectiligne uniforme).
+
+	$\Rightarrow$ $\vec f_{ie} = \vec 0$, $\vec f_{ic} = \vec 0$, $R$ est galiléen.
+\end{remarque}
+
+\begin{formule}{}{}
+	Théorème du moment cinétique dans $R$ :
+	\[\diff{\vec{\mathscr L_0}} t = \vec M_{ext} + \vec{OM} \wedge \vec f_{ie} + \vec{OM} \wedge \vec f_{ic}\]
+
+	Théorème de la puissance cinétique :
+	\[\diff{\varepsilon_c} t = P_{ext} + \vec f_{ie} \cdot \vec v_M + \vec f_{ic} \cdot \vec v_M \]
+\end{formule}
+
+\uline{Si $R$ est en translation :} $\vec \Omega = \vec 0$, $\vec a_c = \vec 0$ et $\vec a_e = \vec 0$.
+$\Rightarrow$ $\vec f_{ic} = \vec 0$
+
+\uline{Si $R$ est en rotation autour d'un axe fixe :} $\vec \Omega = \omega \vec u_z$,
+$\vec f_{ic} = - m (2 \vec \Omega \wedge \vec v_r)$.
+
+schéma 4
+
+$P = \vec f_{ic} \cdot \vec v_{M/R} = \vec f_{ic} \cdot \vec v_r = 0$, la force de Coriolis ne travaille jamais.
+
+$\vec f_{ie} = - m (- \omega^2 \vec{HM}) = m \omega^2 \vec{HM}$, c'est la force "axifuge" ou "centrifuge" dans le langage courant.
+
+Si on écrit $\vec{HM} = r \vec u_r$ (coordonnées cylindriques dans $R$).
+
+Donc $\vec f_{ie} = m \omega^2 r \vec u_r = - \diff{}{r} (- \frac12 m \omega^2 r^2) \vec u_r$.
+$\Rightarrow$ On peut associer l'énergie potentielle $\varepsilon_p = - \frac12 m \omega^2 r^2 + \varepsilon_{p0}$
+
+\subsection{Caractère galiléen approché du référentiel terrestre}
+
+schéma 5
+
+$R =$ référentiel terrestre en rotation avec : $\vec \Omega = \omega_T \vec u_{z0}$
+par rapport au référentiel géocentrique $R_0$. $R_T = \qty{6400}{\kilo\meter}$.
+
+Force d'inertie de Coriolis : $\vec f_{ic} = - 2 m \vec \Omega \wedge \vec v_r$ (cf. exercice 6).
+
+Force d'inertie d'entraînement : $\vec f_{ie} = m \omega^2 \vec{HM}$.
+
+Ici $\omega_T = \frac{2 \pi}{24 \times 3600} = \frac{628 \times 10^{-2}}{24 \times 36 \times 10^2} = \frac{628}{864} \approx \qty{7.3e-5}{\radian\per\second}$.
+
+On inclut $\vec f_{ie}$ dans le poids (cf. exercice 3).
+
+schéma 6
+
+À l'équilibre : $\vec v_r = \vec 0$ (il n'y a pas de force d'inertie de Coriolis).
+$- \vec T = \vec f_{ie} + \vec F_G$.
+
+schéma 7
+
+Le poids est légèrement dévié,, on cherche l'angle $\alpha$ entre le poids et la verticale.
+
+schéma 8
+
+$\sin(\alpha) = \frac{m\omega^2_T R_T \cos \lambda \sin \lambda}{mg}$.
+Donc $\alpha \approx \frac{m\omega^2_T R_T \cos \lambda \sin \lambda}{mg} = \frac{\omega_T^2 R_T}{2g} \sin(2\lambda)$.
+
+Pour $\lambda = \qty{45}{\degree}$.
+$\alpha = \frac{7.3^2 \cdot 10^{-10} \cdot 6.4 \cdot 10^6}{2 \cdot 9.8} = \qty{1.7e-3}{\radian}$.
